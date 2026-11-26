@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>出差尼日利亚：像素通关手账</title>
+  <title>从拉各斯到卡诺 · CEO 历险记</title>
   <style>
     :root {
-      --desk: #171311;
-      --desk-2: #221c18;
-      --paper: #f5eedb;
-      --paper-2: #ede2c6;
+      --sky: #64b5f6;
+      --sky-top: #4ba3ec;
+      --grass: #55b848;
+      --grass-edge: #3d9432;
+      --soil: #8d5a36;
+      --cream: #fff6df;
+      --cream-2: #f7e6bf;
       --ink: #141210;
-      --muted: #6e6356;
-      --red: #c9332b;
-      --green: #238a5c;
-      --gold: #d9a13b;
-      --cyan: #2ab7a9;
+      --muted: #6e5846;
+      --red: #e53935;
+      --yellow: #ffca28;
+      --blue: #1e60d5;
+      --green: #43a047;
       --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
@@ -24,15 +27,40 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 50% 0%, #2a221d 0%, var(--desk) 65%);
-      color: var(--paper);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky) 78%, var(--grass) 78%, var(--grass) 91%, var(--soil) 91%, #6d4326 100%);
+      background-attachment: fixed;
+      color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
       font-size: 14px;
       line-height: 1.45;
       display: flex;
       justify-content: center;
       overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Pixel Clouds Backdrop */
+    .sky-clouds {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .cloud {
+      position: absolute;
+      background: #ffffff;
+      box-shadow:
+        12px 0 0 #ffffff,
+        24px 0 0 #ffffff,
+        6px -8px 0 #ffffff,
+        18px -8px 0 #ffffff,
+        0 6px 0 #d9eefc,
+        12px 6px 0 #d9eefc,
+        24px 6px 0 #d9eefc;
+      width: 14px;
+      height: 10px;
+      opacity: 0.92;
     }
 
     .app {
@@ -41,17 +69,20 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding-bottom: 24px;
+      padding-bottom: 34px;
+      position: relative;
+      z-index: 2;
     }
 
-    /* Ultra-slim Sticky HUD */
+    /* Pixel RPG Top Bar */
     .hud {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(20, 16, 14, 0.96);
-      border-bottom: 3px solid #090807;
+      background: #231915;
+      border-bottom: 3px solid var(--ink);
       padding: 6px 10px;
+      color: var(--cream);
     }
 
     .hud-top {
@@ -68,28 +99,28 @@
     }
 
     .h-stat {
-      background: #241e1a;
-      border: 2px solid #090807;
+      background: #3a2a22;
+      border: 2px solid var(--ink);
       padding: 3px 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-size: 11px;
     }
-    .h-stat span { color: #b5a897; font-weight: 700; }
-    .h-stat strong { font-family: var(--mono); color: var(--gold); font-size: 12.5px; }
+    .h-stat span { color: #f2dfb3; font-weight: 700; }
+    .h-stat strong { font-family: var(--mono); color: var(--yellow); font-size: 12.5px; }
 
     .sfx-btn {
-      background: #241e1a;
-      color: var(--paper);
-      border: 2px solid #090807;
+      background: #3a2a22;
+      color: var(--cream);
+      border: 2px solid var(--ink);
       padding: 4px 8px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       flex-shrink: 0;
     }
-    .sfx-btn.on { color: var(--gold); border-color: var(--gold); }
+    .sfx-btn.on { background: var(--yellow); color: var(--ink); }
 
     .nav-tabs {
       display: flex;
@@ -102,43 +133,44 @@
 
     .ntab {
       flex: 0 0 auto;
-      background: #241e1a;
-      color: #9e9180;
-      border: 2px solid #090807;
-      padding: 2px 7px;
+      background: #3a2a22;
+      color: #e6d6b8;
+      border: 2px solid var(--ink);
+      padding: 2px 8px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
-    .ntab.active { background: var(--gold); color: var(--ink); }
-    .ntab.done { border-color: var(--green); color: #7be0b0; }
+    .ntab.active { background: var(--yellow); color: var(--ink); }
+    .ntab.done { border-color: var(--grass); color: #9cf596; }
     .ntab.active.done { color: var(--ink); }
 
     /* Main Workspace */
     .desk {
-      padding: 10px 10px 0;
+      padding: 12px 10px 0;
       display: flex;
       flex-direction: column;
       gap: 10px;
       flex: 1;
     }
 
-    /* Pixel Paper Panel */
+    /* PPT Parchment Card */
     .px-paper {
-      background: var(--paper);
+      background: var(--cream);
       color: var(--ink);
       border: 3px solid var(--ink);
-      box-shadow: 4px 4px 0 #090807;
+      box-shadow: 4px 4px 0 var(--ink);
       padding: 12px;
       position: relative;
     }
 
-    .px-dark {
-      background: var(--desk-2);
-      color: var(--paper);
-      border: 3px solid #090807;
-      box-shadow: 4px 4px 0 #090807;
-      padding: 12px;
+    .px-banner {
+      background: var(--red);
+      color: #fff;
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 10px 12px;
+      text-align: center;
     }
 
     /* Pixel Character Reaction Strip */
@@ -146,11 +178,12 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: #261f1b;
-      border: 3px solid #090807;
-      box-shadow: 3px 3px 0 #090807;
+      background: var(--cream);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
       padding: 8px 10px;
-      min-height: 68px;
+      min-height: 70px;
     }
     .sprites-pair {
       display: flex;
@@ -163,7 +196,7 @@
       position: absolute;
       top: -8px;
       right: -6px;
-      background: var(--paper);
+      background: var(--yellow);
       color: var(--ink);
       border: 2px solid var(--ink);
       font-size: 11px;
@@ -174,36 +207,27 @@
     }
     .react-bubble {
       flex: 1;
-      background: var(--paper);
+      background: #fff;
       color: var(--ink);
       border: 2px solid var(--ink);
-      padding: 6px 9px;
+      padding: 7px 9px;
       font-size: 12.5px;
       font-weight: 700;
-      position: relative;
     }
-    .react-bubble.bad { background: #ffe4e2; border-color: var(--red); color: #6e1410; }
-    .react-bubble.ok { background: #def7eb; border-color: var(--green); color: #0f4d32; }
+    .react-bubble.bad { background: #ffe4e2; border-color: var(--red); color: #781410; }
+    .react-bubble.ok { background: #e3f9e5; border-color: var(--green); color: #124d1a; }
 
     @keyframes pop {
       from { transform: scale(0.8); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
     }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-5px); }
-      40% { transform: translateX(5px); }
-      60% { transform: translateX(-4px); }
-      80% { transform: translateX(4px); }
-    }
-    .shake { animation: shake 0.32s ease; }
 
-    /* Buttons */
+    /* Pixel 3D Buttons */
     .px-btn {
       width: 100%;
       min-height: 44px;
       border: 3px solid var(--ink);
-      box-shadow: 3px 3px 0 #090807;
+      box-shadow: 4px 4px 0 var(--ink);
       font-size: 14px;
       font-weight: 900;
       cursor: pointer;
@@ -212,23 +236,24 @@
       justify-content: center;
       gap: 6px;
       padding: 8px 12px;
-      background: var(--paper-2);
+      background: var(--cream-2);
       color: var(--ink);
     }
-    .px-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #090807; }
-    .px-btn.gold { background: var(--gold); }
+    .px-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+    .px-btn.yellow { background: var(--yellow); color: var(--ink); }
     .px-btn.red { background: var(--red); color: #fff; }
+    .px-btn.blue { background: var(--blue); color: #fff; }
     .px-btn.green { background: var(--green); color: #fff; }
     .px-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-row { display: flex; gap: 8px; }
     .btn-row > .px-btn { flex: 1; }
 
-    /* Scene 0: Tearable Boarding Pass */
+    /* Scene 0: Bright RPG Boarding Pass */
     .ticket-wrap {
       display: flex;
       border: 3px solid var(--ink);
-      box-shadow: 5px 5px 0 #090807;
-      background: var(--paper);
+      box-shadow: 5px 5px 0 var(--ink);
+      background: var(--cream);
       color: var(--ink);
       overflow: hidden;
       position: relative;
@@ -237,13 +262,13 @@
     }
     .ticket-main {
       flex: 1;
-      padding: 14px 12px;
-      background-image: radial-gradient(#d5c8aa 1px, transparent 1px);
+      padding: 13px 12px;
+      background-image: radial-gradient(#e4d2aa 1px, transparent 1px);
       background-size: 10px 10px;
     }
     .ticket-stub {
       width: 112px;
-      background: var(--paper-2);
+      background: var(--yellow);
       border-left: 3px dashed var(--ink);
       padding: 12px 8px;
       display: flex;
@@ -260,6 +285,7 @@
     }
     .air-stamp {
       border: 3px solid var(--red);
+      background: #fff;
       color: var(--red);
       font-family: var(--mono);
       font-weight: 900;
@@ -271,7 +297,7 @@
 
     /* Scene 1A: Table Seating */
     .room-board {
-      background: #d8c8a8;
+      background: #e6d1a7;
       border: 3px solid var(--ink);
       padding: 10px;
       display: flex;
@@ -284,9 +310,9 @@
       gap: 6px;
     }
     .seat-slot {
-      background: var(--paper);
+      background: var(--cream);
       border: 2px dashed #7a6d5d;
-      min-height: 74px;
+      min-height: 78px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -298,8 +324,8 @@
       font-weight: 800;
     }
     .seat-slot.head {
-      border: 3px solid var(--red);
-      background: #fff4e6;
+      border: 3px solid var(--blue);
+      background: #eef6ff;
     }
     .seat-slot.filled { border-style: solid; border-color: var(--ink); }
     .guest-tray {
@@ -308,9 +334,9 @@
       gap: 6px;
     }
     .guest-chip {
-      background: var(--paper);
+      background: var(--cream);
       border: 2px solid var(--ink);
-      box-shadow: 2px 2px 0 #090807;
+      box-shadow: 2px 2px 0 var(--ink);
       padding: 6px 4px;
       display: flex;
       flex-direction: column;
@@ -321,21 +347,21 @@
       cursor: pointer;
       text-align: center;
     }
-    .guest-chip.selected { background: var(--gold); }
+    .guest-chip.selected { background: var(--yellow); }
     .guest-chip.used { opacity: 0.35; }
 
-    /* Scene 1B: Hold Right Hand */
+    /* Scene 1B: Symmetric Left/Right Hand Pads */
     .hand-zone {
       display: grid;
-      grid-template-columns: 1fr 1.35fr;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
     .hand-pad {
       border: 3px solid var(--ink);
-      box-shadow: 3px 3px 0 #090807;
-      background: var(--paper);
+      box-shadow: 3px 3px 0 var(--ink);
+      background: var(--cream-2);
       color: var(--ink);
-      padding: 12px 8px;
+      padding: 14px 8px;
       text-align: center;
       font-weight: 900;
       cursor: pointer;
@@ -343,19 +369,19 @@
       position: relative;
       overflow: hidden;
     }
-    .hand-pad.right { background: #ffecc2; }
     .hold-bar {
       position: absolute;
       left: 0; bottom: 0; top: 0;
       width: 0%;
-      background: rgba(35, 138, 92, 0.32);
+      background: rgba(67, 160, 71, 0.36);
       pointer-events: none;
     }
 
     /* Scene 2: Danfo Highway & Slots */
     .highway {
-      background: #2f3b47;
+      background: #2f5578;
       border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
       padding: 10px;
       color: #fff;
     }
@@ -371,7 +397,7 @@
     .road {
       height: 44px;
       background: #474d54;
-      border: 2px solid #090807;
+      border: 2px solid var(--ink);
       position: relative;
       display: flex;
       align-items: center;
@@ -382,13 +408,13 @@
       left: 34%;
       width: 34%;
       height: 100%;
-      background: repeating-linear-gradient(45deg, rgba(201,51,43,0.45) 0 6px, rgba(0,0,0,0.35) 6px 12px);
+      background: repeating-linear-gradient(45deg, rgba(229,57,53,0.48) 0 6px, rgba(0,0,0,0.3) 6px 12px);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 10px;
       font-weight: 800;
-      color: #ffd7d4;
+      color: #fff;
     }
     .danfo {
       position: relative;
@@ -409,7 +435,7 @@
       gap: 3px;
       padding: 4px;
     }
-    .bldg i { display: block; background: #ffd24d; }
+    .bldg i { display: block; background: #ffca28; }
     .bldg.closed i { background: #333; }
 
     .slots-grid {
@@ -418,74 +444,82 @@
       gap: 6px;
     }
     .slot-box {
-      background: var(--paper-2);
+      background: #fff;
       color: var(--ink);
       border: 2px solid var(--ink);
       padding: 7px 8px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      flex-direction: column;
+      gap: 2px;
     }
-    .slot-box.filled { background: #fff9eb; }
+    .slot-box.filled { background: #fff4d4; }
     .block-tray {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 6px;
     }
     .blk-chip {
-      background: var(--gold);
+      background: var(--yellow);
       color: var(--ink);
       border: 2px solid var(--ink);
-      padding: 5px 9px;
-      font-size: 12px;
+      padding: 6px 6px;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
+      text-align: center;
     }
-    .blk-chip.selected { background: var(--cyan); }
+    .blk-chip.selected { background: #4fc3f7; }
     .blk-chip.used { opacity: 0.35; }
 
-    /* Scene 3: Papers Please Desk */
+    /* Scene 3: Kano Inspection Docs */
     .poster-doc {
-      background: #fff9eb;
+      background: var(--cream);
       color: var(--ink);
       border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
       padding: 12px;
       position: relative;
     }
+    .decoy-block {
+      border: 2px dashed transparent;
+      padding: 4px 6px;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+    .decoy-block:active { background: rgba(0,0,0,0.05); }
     .beer-trap {
       position: absolute;
-      right: 8px;
-      bottom: 8px;
-      border: 2px dashed transparent;
-      padding: 3px 5px;
+      right: 10px;
+      bottom: 10px;
+      border: 2px solid var(--ink);
+      padding: 3px 6px;
       cursor: pointer;
       background: #fff2cc;
       color: var(--ink);
       display: flex;
       align-items: center;
       gap: 3px;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 800;
     }
     .beer-trap.sealed {
       background: var(--red);
       color: #fff;
-      border: 2px solid var(--ink);
     }
     .clause-item {
-      border: 2px solid #d0c3a8;
+      border: 2px solid #cbbba0;
       background: #fff;
+      color: var(--ink);
       padding: 7px 9px;
       font-size: 12.5px;
       margin-bottom: 6px;
       cursor: pointer;
-      position: relative;
     }
     .clause-item.fixed {
-      background: #def7eb;
+      background: #e3f9e5;
       border-color: var(--green);
     }
     .crate-grid {
@@ -494,14 +528,15 @@
       gap: 8px;
     }
     .crate-box {
-      background: #e5c99b;
+      background: #f0d7a7;
+      color: var(--ink);
       border: 3px solid var(--ink);
-      padding: 10px 8px;
+      padding: 12px 8px;
       text-align: center;
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 2px 2px 0 #090807;
+      box-shadow: 2px 2px 0 var(--ink);
     }
     .crate-box.intercepted {
       background: #ffe0de;
@@ -509,47 +544,50 @@
       color: #7c1712;
     }
 
-    /* Scene 4: WhatsApp Scratch + Countdown */
+    /* Scene 4: Chat + Dual Choice + X-ray Tag */
     .wa-shell {
-      background: #0b141a;
-      border: 3px solid #090807;
+      background: #e9f3ee;
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
       padding: 10px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
     .wa-msg {
-      background: #202c33;
-      color: #e9edef;
+      background: #fff;
+      color: var(--ink);
       padding: 8px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      user-select: none;
-      border: 2px solid #2e3e47;
+      border: 2px solid var(--ink);
+      position: relative;
     }
     .wa-msg.scratched {
       border-color: var(--red);
-      background: #261b1c;
+      background: #fff3f2;
+    }
+    .xray-btn {
+      display: inline-block;
+      margin-top: 5px;
+      background: var(--cream-2);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 7px;
+      cursor: pointer;
     }
     .xray-tag {
       display: inline-block;
-      margin-top: 4px;
+      margin-top: 5px;
       background: var(--red);
       color: #fff;
       font-size: 11px;
       font-weight: 900;
-      padding: 1px 6px;
-    }
-    .xray-hint {
-      display: inline-block;
-      margin-top: 4px;
-      background: #36454f;
-      color: #9bb0bd;
-      font-size: 10.5px;
-      padding: 1px 6px;
+      padding: 2px 7px;
     }
     .danger-timer {
-      background: #2b1414;
+      background: #fff;
       border: 2px solid var(--red);
       padding: 6px 8px;
     }
@@ -559,23 +597,23 @@
       transition: width 0.2s linear;
     }
 
-    /* Scene 5: Resist Giant Red Button */
+    /* Scene 5: Tempting Red Button */
     .tempt-btn {
       width: 100%;
-      min-height: 88px;
+      min-height: 82px;
       background: var(--red);
       color: #fff;
       border: 4px solid var(--ink);
-      box-shadow: 5px 5px 0 #090807;
-      font-size: 18px;
+      box-shadow: 5px 5px 0 var(--ink);
+      font-size: 17px;
       font-weight: 900;
       cursor: pointer;
-      animation: temptShake 0.22s infinite;
+      animation: temptShake 0.26s infinite;
     }
     @keyframes temptShake {
-      0%, 100% { transform: translate(0,0) rotate(0deg); }
-      25% { transform: translate(-2px, 1px) rotate(-0.6deg); }
-      75% { transform: translate(2px, -1px) rotate(0.6deg); }
+      0%, 100% { transform: translate(0,0); }
+      25% { transform: translate(-1.5px, 1px); }
+      75% { transform: translate(1.5px, -1px); }
     }
 
     /* Passport Stamps */
@@ -587,22 +625,29 @@
     }
     .p-stamp {
       border: 3px solid var(--red);
+      background: #fff;
       color: var(--red);
       padding: 6px;
       font-family: var(--mono);
       font-size: 11px;
       font-weight: 900;
       text-align: center;
-      transform: rotate(-3deg);
+      transform: rotate(-2deg);
     }
     .p-stamp.missed {
-      border-color: #b7aa94;
+      border-color: #c2b49a;
       color: #9d917d;
       transform: none;
     }
   </style>
 </head>
 <body>
+  <div class="sky-clouds">
+    <div class="cloud" style="top:54px; left:8%;"></div>
+    <div class="cloud" style="top:92px; left:74%;"></div>
+    <div class="cloud" style="top:160px; left:18%;"></div>
+  </div>
+
   <div class="app">
     <header class="hud">
       <div class="hud-top">
@@ -645,35 +690,77 @@
       if (sfxOn) tone(540, 0.04);
     }
 
-    // ---------------- Pixel SVG Sprites ----------------
+    // ---------------- Upgraded 24x24 Pixel-Art Q-Style Avatars ----------------
     function svgCEO() {
-      return `<svg width="36" height="36" viewBox="0 0 16 16" shape-rendering="crispEdges">
-        <rect x="4" y="1" width="8" height="3" fill="#231915"/>
-        <rect x="3" y="3" width="10" height="6" fill="#ffd1a9"/>
-        <rect x="5" y="5" width="2" height="2" fill="#141210"/>
-        <rect x="9" y="5" width="2" height="2" fill="#141210"/>
-        <rect x="3" y="9" width="10" height="5" fill="#c9332b"/>
-        <rect x="6" y="9" width="4" height="5" fill="#f5eedb"/>
-        <rect x="5" y="14" width="2" height="2" fill="#141210"/>
-        <rect x="9" y="14" width="2" height="2" fill="#141210"/>
+      return `<svg width="42" height="42" viewBox="0 0 24 24" shape-rendering="crispEdges">
+        <rect x="6" y="2" width="12" height="4" fill="#231915"/>
+        <rect x="5" y="4" width="2" height="8" fill="#231915"/>
+        <rect x="17" y="4" width="2" height="8" fill="#231915"/>
+        <rect x="8" y="3" width="4" height="1" fill="#4e382e"/>
+        <rect x="7" y="6" width="10" height="8" fill="#ffd1a9"/>
+        <rect x="8" y="9" width="2" height="2" fill="#141210"/>
+        <rect x="14" y="9" width="2" height="2" fill="#141210"/>
+        <rect x="7" y="11" width="1" height="1" fill="#ff9e9e"/>
+        <rect x="16" y="11" width="1" height="1" fill="#ff9e9e"/>
+        <rect x="11" y="12" width="2" height="1" fill="#c95b4b"/>
+        <rect x="5" y="14" width="14" height="8" fill="#e53935"/>
+        <rect x="9" y="14" width="6" height="8" fill="#fff6df"/>
+        <rect x="11" y="15" width="2" height="5" fill="#1e60d5"/>
+        <rect x="7" y="16" width="1" height="1" fill="#ffca28"/>
       </svg>`;
     }
+
     function svgNPC(kind = 'chief') {
-      const cap = kind === 'chief' ? '#d9a13b' : (kind === 'kano' ? '#f5eedb' : '#2a4d69');
-      const shirt = kind === 'chief' ? '#f5eedb' : (kind === 'sales' ? '#2ab7a9' : '#3d5a80');
-      const hair = kind === 'chief' ? '#dcdcdc' : '#181818';
-      return `<svg width="36" height="36" viewBox="0 0 16 16" shape-rendering="crispEdges">
-        <rect x="4" y="1" width="8" height="3" fill="${cap}"/>
-        <rect x="3" y="4" width="10" height="5" fill="#8d5524"/>
-        <rect x="3" y="4" width="2" height="2" fill="${hair}"/>
-        <rect x="11" y="4" width="2" height="2" fill="${hair}"/>
-        <rect x="5" y="5" width="2" height="2" fill="#141210"/>
-        <rect x="9" y="5" width="2" height="2" fill="#141210"/>
-        <rect x="3" y="9" width="10" height="5" fill="${shirt}"/>
-        <rect x="5" y="14" width="2" height="2" fill="#141210"/>
-        <rect x="9" y="14" width="2" height="2" fill="#141210"/>
+      if (kind === 'chief') {
+        return `<svg width="42" height="42" viewBox="0 0 24 24" shape-rendering="crispEdges">
+          <rect x="6" y="2" width="12" height="4" fill="#1e60d5"/>
+          <rect x="7" y="3" width="10" height="1" fill="#ffca28"/>
+          <rect x="6" y="6" width="12" height="8" fill="#8d5524"/>
+          <rect x="5" y="7" width="1" height="5" fill="#e6e6e6"/>
+          <rect x="18" y="7" width="1" height="5" fill="#e6e6e6"/>
+          <rect x="8" y="9" width="2" height="2" fill="#141210"/>
+          <rect x="14" y="9" width="2" height="2" fill="#141210"/>
+          <rect x="9" y="12" width="6" height="2" fill="#e6e6e6"/>
+          <rect x="4" y="14" width="16" height="8" fill="#fff6df"/>
+          <rect x="9" y="14" width="6" height="8" fill="#ffca28"/>
+        </svg>`;
+      }
+      if (kind === 'kano') {
+        return `<svg width="42" height="42" viewBox="0 0 24 24" shape-rendering="crispEdges">
+          <rect x="6" y="2" width="12" height="4" fill="#fff6df"/>
+          <rect x="7" y="3" width="2" height="2" fill="#43a047"/>
+          <rect x="11" y="3" width="2" height="2" fill="#43a047"/>
+          <rect x="15" y="3" width="2" height="2" fill="#43a047"/>
+          <rect x="6" y="6" width="12" height="8" fill="#8d5524"/>
+          <rect x="8" y="9" width="2" height="2" fill="#141210"/>
+          <rect x="14" y="9" width="2" height="2" fill="#141210"/>
+          <rect x="10" y="12" width="4" height="1" fill="#141210"/>
+          <rect x="5" y="14" width="14" height="8" fill="#43a047"/>
+          <rect x="10" y="14" width="4" height="8" fill="#fff6df"/>
+        </svg>`;
+      }
+      if (kind === 'sales') {
+        return `<svg width="42" height="42" viewBox="0 0 24 24" shape-rendering="crispEdges">
+          <rect x="6" y="2" width="12" height="4" fill="#141210"/>
+          <rect x="7" y="6" width="10" height="8" fill="#ffd1a9"/>
+          <rect x="8" y="9" width="2" height="2" fill="#141210"/>
+          <rect x="14" y="9" width="2" height="2" fill="#141210"/>
+          <rect x="10" y="12" width="4" height="1" fill="#c95b4b"/>
+          <rect x="5" y="14" width="14" height="8" fill="#1e60d5"/>
+          <rect x="9" y="14" width="6" height="8" fill="#ffffff"/>
+        </svg>`;
+      }
+      return `<svg width="42" height="42" viewBox="0 0 24 24" shape-rendering="crispEdges">
+        <rect x="6" y="2" width="12" height="4" fill="#2a2a2a"/>
+        <rect x="6" y="6" width="12" height="8" fill="#9c6130"/>
+        <rect x="8" y="9" width="2" height="2" fill="#141210"/>
+        <rect x="14" y="9" width="2" height="2" fill="#141210"/>
+        <rect x="10" y="12" width="4" height="1" fill="#141210"/>
+        <rect x="5" y="14" width="14" height="8" fill="#37474f"/>
+        <rect x="10" y="14" width="4" height="8" fill="#ffca28"/>
       </svg>`;
     }
+
     function svgSpriteById(id) {
       if (id === 'ceo') return svgCEO();
       if (id === 'chief') return svgNPC('chief');
@@ -681,14 +768,14 @@
       return svgNPC('sales');
     }
 
-    // ---------------- State ----------------
+    // ---------------- State (Neutral Spoiler-Free Tabs) ----------------
     const TABS = [
       { id: 0, name: '登机' },
-      { id: 1, name: '1·落座名片' },
-      { id: 2, name: '2·拉各斯小巴' },
-      { id: 3, name: '3·卡诺找茬' },
-      { id: 4, name: '4·截停销售' },
-      { id: 5, name: '5·忍住别按' },
+      { id: 1, name: '1·初见' },
+      { id: 2, name: '2·日程' },
+      { id: 3, name: '3·核验' },
+      { id: 4, name: '4·消息' },
+      { id: 5, name: '5·晚宴' },
       { id: 6, name: '护照' },
     ];
 
@@ -701,8 +788,8 @@
       // Scene 0
       torn: false,
       // Scene 1
-      s1Sub: 'seat', // 'seat' | 'hand'
-      seats: { 0: null, 1: null, 2: null, 3: null }, // 0 is 主位
+      s1Sub: 'seat',
+      seats: { 0: null, 1: null, 2: null, 3: null },
       selectedGuest: null,
       s1React: { emote: '', line: '“请先安排会议室座次，大家准备落座。”', mood: '' },
       s1HandDone: false,
@@ -714,11 +801,11 @@
       s2Clock: '09:00',
       s2Closed: false,
       s2Done: false,
-      s2React: { emote: '', line: '“把行程模块放进今天的时间格，点击出发。”', mood: '' },
+      s2React: { emote: '', line: '“把今天想跑的事项放进时间格，点出发。”', mood: '' },
       // Scene 3
-      s3Doc: 0, // 0 poster, 1 contract, 2 crates
+      s3Doc: 0,
       s3Fixed: [false, false, false],
-      s3React: { emote: '', line: '“这三份北方文件有问题，直接点出雷点处理掉。”', mood: '' },
+      s3React: { emote: '', line: '“请逐份核验发往北方卡诺的 3 份文件。”', mood: '' },
       // Scene 4
       s4Scratched: { 0: false, 1: false, 2: false },
       s4LeftSec: 12.0,
@@ -790,12 +877,12 @@
       return renderS6(root);
     }
 
-    // ---------------- Scene 0: Tearable Boarding Pass ----------------
+    // ---------------- Scene 0: Bright RPG Tearable Boarding Pass ----------------
     function renderS0(root) {
       root.innerHTML = `
-        <div class="px-dark" style="text-align:center;">
-          <div style="font-size:12px;color:var(--gold);font-weight:800;letter-spacing:1px;">WEST AFRICA BUSINESS TRIP</div>
-          <div style="font-size:19px;font-weight:900;margin-top:2px;">出差尼日利亚：像素通关手账</div>
+        <div class="px-banner">
+          <div style="font-size:11px;font-weight:800;letter-spacing:1px;opacity:0.92;">WEST AFRICA ADVENTURE</div>
+          <div style="font-size:19px;font-weight:900;margin-top:2px;">从拉各斯到卡诺 · CEO 历险记</div>
         </div>
         <div class="ticket-wrap" id="ticketWrap">
           <div class="ticket-main">
@@ -814,7 +901,7 @@
               ${svgCEO()}
               <div style="font-size:12px;">
                 <div><strong>旅客：</strong>中国女性 CEO</div>
-                <div style="color:var(--muted);">任务：48 小时拿下 $2.4M 协议</div>
+                <div style="color:var(--muted);">目标：48 小时拿下 $2.4M 协议</div>
               </div>
             </div>
           </div>
@@ -824,7 +911,9 @@
             <div style="font-family:var(--mono);font-size:10px;">SEAT 1A</div>
           </div>
         </div>
-        ${state.torn ? `<button class="px-btn gold" onclick="go(1)">登机出发 · 进入拉各斯 →</button>` : `<div style="text-align:center;font-size:12px;color:#b5a897;">用手指按住右侧副券向右滑动（或轻点副券撕开）</div>`}
+        ${state.torn
+          ? `<button class="px-btn green" onclick="go(1)">登机出发 · 进入拉各斯 →</button>`
+          : `<div class="px-paper" style="text-align:center;font-size:12px;font-weight:800;padding:8px;">按住右侧黄色副券向右滑（或轻点副券）即可检票登机</div>`}
       `;
 
       const stub = document.getElementById('ticketStub');
@@ -843,7 +932,7 @@
         stub.addEventListener('pointerup', () => {
           if (!down) return;
           down = false;
-          if (dx < 6) tearTicket(); // tap fallback
+          if (dx < 6) tearTicket();
           else { stub.style.transition = 'transform 0.2s'; stub.style.transform = 'translateX(0)'; }
         });
       }
@@ -855,7 +944,7 @@
       renderScene();
     }
 
-    // ---------------- Scene 1: Lagos Seating + Hold Right Hand ----------------
+    // ---------------- Scene 1: Lagos Seating + Symmetric Left/Right Hand ----------------
     const GUESTS = [
       { id: 'chief', name: '白发 Chief' },
       { id: 'ceo', name: '女 CEO(你)' },
@@ -866,10 +955,10 @@
     function renderS1(root) {
       if (state.s1Sub === 'seat') {
         const placedIds = new Set(Object.values(state.seats).filter(Boolean));
-        const seatNames = ['主位 (最尊)', '左侧席', '右侧席', '末席'];
+        const seatNames = ['主位', '左侧席', '右侧席', '末席'];
         root.innerHTML = reactStrip('chief', state.s1React) + `
           <div class="px-paper">
-            <div style="font-weight:900;font-size:14px;margin-bottom:6px;">1A · 拉各斯会议室排座（点小人再点座位）</div>
+            <div style="font-weight:900;font-size:14px;margin-bottom:6px;">1A · 会议室排座（点小人再点座位）</div>
             <div class="room-board">
               <div class="table-grid">
                 ${[0,1,2,3].map(si => {
@@ -877,7 +966,7 @@
                   const g = GUESTS.find(x => x.id === gid);
                   return `
                     <div class="seat-slot ${si === 0 ? 'head' : ''} ${gid ? 'filled' : ''}" onclick="clickSeat(${si})">
-                      <div style="font-size:10px;color:${si===0?'var(--red)':'var(--muted)'};margin-bottom:2px;">${seatNames[si]}</div>
+                      <div style="font-size:10.5px;color:${si===0?'var(--blue)':'var(--muted)'};margin-bottom:2px;">${seatNames[si]}</div>
                       ${g ? svgSpriteById(g.id) + `<div>${g.name}</div>` : `<div style="color:#8b7e6d;">空位</div>`}
                     </div>
                   `;
@@ -897,63 +986,57 @@
             </div>
             <div class="btn-row" style="margin-top:10px;">
               <button class="px-btn" onclick="resetSeats()">清空重排</button>
-              <button class="px-btn gold" onclick="confirmSeats()">落座开会！</button>
+              <button class="px-btn yellow" onclick="confirmSeats()">落座开会！</button>
             </div>
           </div>
         `;
       } else {
         root.innerHTML = reactStrip('chief', state.s1React) + `
           <div class="px-paper" style="text-align:center;">
-            <div style="font-size:11px;font-weight:800;color:var(--muted);">1B · Chief 递出名片</div>
+            <div style="font-size:11px;font-weight:800;color:var(--muted);">1B · 对方递出名片</div>
             <div style="border:3px solid var(--ink);background:#fff;padding:10px;margin:8px 0;">
               <div style="font-size:16px;font-weight:900;">Chief Engr. Babatunde Okafor</div>
               <div style="font-size:11px;color:var(--muted);">Group Managing Director · Lagos</div>
             </div>
+            <div style="font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:8px;">
+              轻点立即收起 / 长按仔细端详
+            </div>
             <div class="hand-zone">
-              <div class="hand-pad" onclick="tapLeftHand()">
-                <div style="font-size:22px;">🤚</div>
-                <div>用左手接</div>
-                <div style="font-size:10.5px;color:var(--muted);">顺手塞兜里</div>
-              </div>
-              <div class="hand-pad right" id="rightHandPad">
-                <div class="hold-bar" id="holdBar"></div>
+              <div class="hand-pad" id="leftHandPad">
+                <div class="hold-bar" id="leftHoldBar"></div>
                 <div style="position:relative;z-index:2;">
-                  <div style="font-size:22px;">👉</div>
-                  <div>长按右手细看</div>
-                  <div id="holdPct" style="font-size:10.5px;color:var(--green);">按住 1.5 秒</div>
+                  <div style="font-size:24px;">🤚</div>
+                  <div>左手接过</div>
+                </div>
+              </div>
+              <div class="hand-pad" id="rightHandPad">
+                <div class="hold-bar" id="rightHoldBar"></div>
+                <div style="position:relative;z-index:2;">
+                  <div style="font-size:24px;">👉</div>
+                  <div>右手接过</div>
                 </div>
               </div>
             </div>
           </div>
-          ${state.s1HandDone ? `<button class="px-btn gold" onclick="go(2)">前往下一站：拉各斯道路 →</button>` : ''}
+          ${state.s1HandDone ? `<button class="px-btn green" onclick="go(2)">前往下一站：拉各斯日程 →</button>` : ''}
         `;
-        bindRightHand();
+        bindSymmetricHands();
       }
     }
 
-    function clickGuest(gid) {
-      tone(520, 0.03);
-      state.selectedGuest = gid;
-      renderScene();
-    }
+    function clickGuest(gid) { tone(520, 0.03); state.selectedGuest = gid; renderScene(); }
     function clickSeat(si) {
       if (!state.selectedGuest) {
         if (state.seats[si]) { state.seats[si] = null; tone(400, 0.03); renderScene(); }
         return;
       }
-      for (const k of [0,1,2,3]) {
-        if (state.seats[k] === state.selectedGuest) state.seats[k] = null;
-      }
+      for (const k of [0,1,2,3]) { if (state.seats[k] === state.selectedGuest) state.seats[k] = null; }
       state.seats[si] = state.selectedGuest;
       state.selectedGuest = null;
       tone(600, 0.04);
       renderScene();
     }
-    function resetSeats() {
-      state.seats = { 0: null, 1: null, 2: null, 3: null };
-      state.selectedGuest = null;
-      renderScene();
-    }
+    function resetSeats() { state.seats = {0:null,1:null,2:null,3:null}; state.selectedGuest = null; renderScene(); }
     function confirmSeats() {
       if ([0,1,2,3].some(i => !state.seats[i])) {
         state.s1React = { emote: '!', line: '“还有人站着呢，4 个座位都要排满。”', mood: 'bad' };
@@ -968,67 +1051,78 @@
       tone(660, 0.06);
       addStats(+10, 0, +10);
       state.s1Sub = 'hand';
-      state.s1React = { emote: '✨', line: '“座位很懂事！来，这是我的名片——”', mood: 'ok' };
+      state.s1React = { emote: '✨', line: '“请坐！来，这是我的名片——”', mood: 'ok' };
       renderScene();
     }
 
-    function tapLeftHand() {
+    function bindSymmetricHands() {
       if (state.s1HandDone) return;
-      tone(190, 0.14, 'sawtooth');
-      addStats(-15, 0, 0);
-      state.s1React = { emote: '💢', line: '“用左手接名片？！……看来贵司不太懂规矩。”', mood: 'bad' };
-      renderScene();
-    }
-    function bindRightHand() {
-      const pad = document.getElementById('rightHandPad');
-      const bar = document.getElementById('holdBar');
-      const pctEl = document.getElementById('holdPct');
-      if (!pad || state.s1HandDone) return;
-      let timer = null, start = 0;
-      const startHold = (e) => {
-        e.preventDefault();
-        if (state.s1HandDone) return;
-        start = Date.now();
-        pad.setPointerCapture(e.pointerId);
-        timer = setInterval(() => {
-          const p = Math.min(100, ((Date.now() - start) / 1400) * 100);
-          bar.style.width = p + '%';
-          pctEl.textContent = `细看中 ${Math.round(p)}%`;
-          if (p >= 100) {
-            clearInterval(timer); timer = null;
-            tone(660, 0.06); tone(820, 0.08, 'sine', 0.06);
-            state.s1HandDone = true;
-            state.stamps.add(1);
-            addStats(+15, 0, +15);
-            state.s1React = { emote: '✨', line: '“好眼力，叫我 Chief Engr. Okafor 就行！”', mood: 'ok' };
-            renderHUD();
-            renderScene();
+      const setupPad = (padId, barId, isRight) => {
+        const pad = document.getElementById(padId);
+        const bar = document.getElementById(barId);
+        if (!pad) return;
+        let timer = null, start = 0, triggered = false;
+        const startHold = (e) => {
+          e.preventDefault();
+          if (state.s1HandDone) return;
+          start = Date.now();
+          triggered = false;
+          pad.setPointerCapture(e.pointerId);
+          timer = setInterval(() => {
+            const p = Math.min(100, ((Date.now() - start) / 1300) * 100);
+            bar.style.width = p + '%';
+            if (p >= 100) {
+              clearInterval(timer); timer = null;
+              triggered = true;
+              if (!isRight) {
+                tone(190, 0.14, 'sawtooth');
+                addStats(-15, 0, 0);
+                state.s1React = { emote: '💢', line: '“用左手接名片？！……看来贵司不太懂规矩。”', mood: 'bad' };
+                renderScene();
+              } else {
+                tone(660, 0.06); tone(820, 0.08, 'sine', 0.06);
+                state.s1HandDone = true;
+                state.stamps.add(1);
+                addStats(+15, 0, +15);
+                state.s1React = { emote: '✨', line: '“好眼力，叫我 Chief Engr. Okafor 就行！”', mood: 'ok' };
+                renderHUD();
+                renderScene();
+              }
+            }
+          }, 35);
+        };
+        const endHold = () => {
+          if (!timer) return;
+          clearInterval(timer); timer = null;
+          bar.style.width = '0%';
+          if (!triggered && !state.s1HandDone) {
+            if (!isRight) {
+              tone(190, 0.14, 'sawtooth');
+              addStats(-15, 0, 0);
+              state.s1React = { emote: '💢', line: '“用左手接名片？！……看来贵司不太懂规矩。”', mood: 'bad' };
+              renderScene();
+            } else {
+              tone(220, 0.1, 'sawtooth');
+              addStats(-5, 0, 0);
+              state.s1React = { emote: '💧', line: '“看都不看一眼就塞兜里了？”', mood: 'bad' };
+              renderScene();
+            }
           }
-        }, 40);
+        };
+        pad.addEventListener('pointerdown', startHold);
+        pad.addEventListener('pointerup', endHold);
+        pad.addEventListener('pointercancel', endHold);
       };
-      const endHold = () => {
-        if (!timer) return;
-        clearInterval(timer); timer = null;
-        bar.style.width = '0%';
-        pctEl.textContent = '按住 1.5 秒';
-        if (!state.s1HandDone) {
-          tone(220, 0.1, 'sawtooth');
-          addStats(-5, 0, 0);
-          state.s1React = { emote: '💧', line: '“看都不看一眼就塞兜里了？长按右手多看一秒！”', mood: 'bad' };
-          renderScene();
-        }
-      };
-      pad.addEventListener('pointerdown', startHold);
-      pad.addEventListener('pointerup', endHold);
-      pad.addEventListener('pointercancel', endHold);
+      setupPad('leftHandPad', 'leftHoldBar', false);
+      setupPad('rightHandPad', 'rightHoldBar', true);
     }
 
-    // ---------------- Scene 2: Danfo Traffic & Time Blocks ----------------
+    // ---------------- Scene 2: Neutral Realistic Schedule + Danfo Jam ----------------
     const S2_BLOCKS = [
-      { id: 'sign', name: '核心签约' },
-      { id: 'ikoyi', name: '跨桥赴伊科伊' },
-      { id: 'buf', name: '过桥+寒暄缓冲' },
-      { id: 'extra', name: '加塞第3场跨岛' },
+      { id: 'sign', name: '签约会(维多利亚岛)' },
+      { id: 'client', name: '老客户拜访(伊科伊)' },
+      { id: 'bank', name: '银行见面(伊科伊)' },
+      { id: 'gap', name: '留白空档' },
     ];
     function renderS2(root) {
       const slotTimes = ['09:00-11:00', '11:00-13:00', '13:00-15:00', '15:00-17:00'];
@@ -1043,10 +1137,10 @@
             <div class="bridge-zone">第三大陆桥</div>
             <div class="danfo" style="left:${state.s2BusPos}%;">
               <svg width="38" height="22" viewBox="0 0 22 12" shape-rendering="crispEdges">
-                <rect x="1" y="1" width="20" height="8" fill="#f5b700" stroke="#000" stroke-width="1"/>
-                <rect x="3" y="3" width="4" height="3" fill="#a8e4ff"/>
-                <rect x="8" y="3" width="4" height="3" fill="#a8e4ff"/>
-                <rect x="14" y="3" width="4" height="3" fill="#a8e4ff"/>
+                <rect x="1" y="1" width="20" height="8" fill="#ffca28" stroke="#000" stroke-width="1"/>
+                <rect x="3" y="3" width="4" height="3" fill="#b3e5fc"/>
+                <rect x="8" y="3" width="4" height="3" fill="#b3e5fc"/>
+                <rect x="14" y="3" width="4" height="3" fill="#b3e5fc"/>
                 <rect x="4" y="9" width="3" height="3" fill="#111"/>
                 <rect x="15" y="9" width="3" height="3" fill="#111"/>
               </svg>
@@ -1064,8 +1158,8 @@
               const b = S2_BLOCKS.find(x => x.id === bid);
               return `
                 <div class="slot-box ${b ? 'filled' : ''}" onclick="clickSlot(${i})">
-                  <span>${slotTimes[i]}</span>
-                  <span style="color:${b?'var(--red)':'#8b7e6d'};">${b ? b.name : '+ 放入'}</span>
+                  <span style="color:var(--muted);font-size:10.5px;">${slotTimes[i]}</span>
+                  <span style="color:${b?'var(--blue)':'#9b8e7b'};">${b ? b.name : '+ 放入事项'}</span>
                 </div>
               `;
             }).join('')}
@@ -1077,10 +1171,10 @@
           </div>
           <div class="btn-row" style="margin-top:10px;">
             <button class="px-btn" onclick="resetSlots()" ${state.s2Running?'disabled':''}>重排</button>
-            <button class="px-btn gold" onclick="launchDanfo()" ${state.s2Running?'disabled':''}>🚌 出发跑一遍！</button>
+            <button class="px-btn yellow" onclick="launchDanfo()" ${state.s2Running?'disabled':''}>🚌 出发跑一遍！</button>
           </div>
         </div>
-        ${state.s2Done ? `<button class="px-btn gold" onclick="go(3)">飞往第二站：卡诺 →</button>` : ''}
+        ${state.s2Done ? `<button class="px-btn green" onclick="go(3)">飞往第二站：卡诺 →</button>` : ''}
       `;
     }
     function pickBlk(id) { tone(520, 0.03); state.selectedBlock = id; renderScene(); }
@@ -1097,20 +1191,20 @@
       renderScene();
     }
     function resetSlots() {
-      state.slots = { 0: null, 1: null, 2: null, 3: null };
+      state.slots = {0:null,1:null,2:null,3:null};
       state.s2BusPos = 2; state.s2Clock = '09:00'; state.s2Closed = false;
       renderScene();
     }
     function launchDanfo() {
       const vals = Object.values(state.slots);
-      if (!vals.includes('sign') || !vals.includes('ikoyi')) {
-        state.s2React = { emote: '!', line: '“至少要排进【核心签约】和【跨桥赴伊科伊】！”', mood: 'bad' };
+      if (!vals.includes('sign') || (!vals.includes('client') && !vals.includes('bank'))) {
+        state.s2React = { emote: '!', line: '“至少要排进【签约会】和 1 场伊科伊拜访！”', mood: 'bad' };
         return renderScene();
       }
       const signIdx = [0,1,2,3].find(i => state.slots[i] === 'sign');
-      const hasBuf = vals.includes('buf');
-      const hasExtra = vals.includes('extra');
-      const success = (signIdx <= 1) && hasBuf && !hasExtra;
+      const hasGap = vals.includes('gap');
+      const allThree = vals.includes('sign') && vals.includes('client') && vals.includes('bank');
+      const success = (signIdx <= 1) && hasGap && !allThree;
 
       state.s2Running = true;
       state.s2BusPos = 20; state.s2Clock = '10:30'; state.s2Closed = false;
@@ -1126,13 +1220,13 @@
           setTimeout(() => {
             state.s2BusPos = 55; state.s2Clock = '17:15'; state.s2Closed = true; state.s2Running = false;
             addStats(-10, 0, -5);
-            state.s2React = { emote: '🌑', line: '“17:15 才下桥……签约大楼啪地关灯打烊了！”', mood: 'bad' };
+            state.s2React = { emote: '🌑', line: '“17:15 才下桥……签约大楼啪地关灯打烊了！一天别塞太满！”', mood: 'bad' };
             renderScene();
           }, 900);
         } else {
           tone(640, 0.05);
           state.s2BusPos = 58; state.s2Clock = '14:20';
-          state.s2React = { emote: '⏱️', line: '“上午已把字签完，下午的 90 分钟堵车缓冲刚好兜住！”', mood: 'ok' };
+          state.s2React = { emote: '⏱️', line: '“上午已把字签完，下午留白刚好兜住过桥堵车和寒暄！”', mood: 'ok' };
           renderScene();
           setTimeout(() => {
             tone(780, 0.08);
@@ -1147,7 +1241,7 @@
       }, 750);
     }
 
-    // ---------------- Scene 3: Kano Papers Please Desk ----------------
+    // ---------------- Scene 3: Spoiler-Free Kano Document Inspection ----------------
     function renderS3(root) {
       const doc = state.s3Doc;
       let docHTML = '';
@@ -1155,10 +1249,15 @@
         const sealed = state.s3Fixed[0];
         docHTML = `
           <div class="poster-doc">
-            <div style="font-size:10.5px;font-weight:800;color:var(--muted);">待审单据 1/3 · 卡诺商超推广海报</div>
-            <div style="font-size:18px;font-weight:900;margin:6px 0 4px;">0% 酒精 · 麦芽能量饮</div>
-            <div style="font-size:12.5px;color:#4a433b;margin-bottom:26px;">
-              清凉畅饮，卡诺全城商超热卖中！<br/>每瓶 ₦500 · 纯正大麦风味
+            <div style="font-size:10.5px;font-weight:800;color:var(--muted);">核验单据 1/3 · 卡诺商超推广海报</div>
+            <div class="decoy-block" onclick="wrongDoc('大标题没问题，符合无酒精表述。')">
+              <div style="font-size:18px;font-weight:900;">0% 酒精 · 麦芽能量饮</div>
+            </div>
+            <div class="decoy-block" onclick="wrongDoc('产品风味描述正常，再看看整张海报。')">
+              <div style="font-size:12.5px;color:#4a433b;">清凉畅饮，卡诺全城商超热卖中！纯正大麦风味</div>
+            </div>
+            <div class="decoy-block" style="margin-bottom:26px;" onclick="wrongDoc('定价标注清晰，没有问题。')">
+              <strong style="color:var(--red);">每瓶 ₦500</strong>
             </div>
             <div class="beer-trap ${sealed?'sealed':''}" onclick="fixDoc(0)">
               ${sealed ? '🚫 已贴封条：遮盖酒类母标' : '🍺 Star Lager 母牌'}
@@ -1169,13 +1268,13 @@
         const fixed = state.s3Fixed[1];
         docHTML = `
           <div class="poster-doc">
-            <div style="font-size:10.5px;font-weight:800;color:var(--muted);">待审单据 2/3 · 北方供货合同（点出违禁条款）</div>
-            <div class="clause-item" onclick="wrongDoc()">第 1 条：交货地点为卡诺中心仓，验收期 7 日。</div>
-            <div class="clause-item" onclick="wrongDoc()">第 2 条：包装须印制英文及豪萨语双语说明。</div>
+            <div style="font-size:10.5px;font-weight:800;color:var(--muted);margin-bottom:6px;">核验单据 2/3 · 北方供货合同（点出问题条款）</div>
+            <div class="clause-item" onclick="wrongDoc('交货地点与验收期条款正常。')">第 1 条：交货地点为卡诺中心仓，验收期 7 日。</div>
+            <div class="clause-item" onclick="wrongDoc('双语包装要求完全合理。')">第 2 条：包装须印制英文及豪萨语双语说明。</div>
             <div class="clause-item ${fixed?'fixed':''}" onclick="fixDoc(1)">
               ${fixed ? '<s style="color:var(--red);">第 3 条：尾款分期按年息 8% 计收。</s><br/><strong style="color:var(--green);">✓ 已改章：Murabaha 加价销售</strong>' : '第 3 条：尾款分期按年息 8% 计收。'}
             </div>
-            <div class="clause-item" onclick="wrongDoc()">第 4 条：遇宗教节日交付顺延。</div>
+            <div class="clause-item" onclick="wrongDoc('宗教节日顺延条款非常稳妥。')">第 4 条：遇宗教节日交付顺延。</div>
           </div>
         `;
       } else {
@@ -1183,17 +1282,17 @@
         const crates = [
           { name: '纯棉纺织品', bad: false },
           { name: '光伏逆变器', bad: false },
-          { name: '进口身体乳（未检）', bad: true },
-          { name: '清真认证红茶', bad: false },
+          { name: '进口身体乳', bad: true },
+          { name: '特色红茶', bad: false },
         ];
         docHTML = `
           <div class="poster-doc">
-            <div style="font-size:10.5px;font-weight:800;color:var(--muted);margin-bottom:8px;">待审单据 3/3 · 发往卡诺装箱单（点出需拦截的箱子）</div>
+            <div style="font-size:10.5px;font-weight:800;color:var(--muted);margin-bottom:8px;">核验单据 3/3 · 发往卡诺装箱单（点出需拦截货物）</div>
             <div class="crate-grid">
               ${crates.map(c => `
-                <div class="crate-box ${c.bad && caught ? 'intercepted' : ''}" onclick="${c.bad ? 'fixDoc(2)' : 'wrongDoc()'}">
+                <div class="crate-box ${c.bad && caught ? 'intercepted' : ''}" onclick="${c.bad ? 'fixDoc(2)' : "wrongDoc('这箱符合规范，再看看别的货物。')"}">
                   <div>📦 ${c.name}</div>
-                  ${c.bad && caught ? '<div style="font-size:10px;margin-top:3px;">🚫 已拦截：补清真认证</div>' : ''}
+                  ${c.bad && caught ? '<div style="font-size:10px;margin-top:3px;">🚫 已拦截：补办清真认证</div>' : ''}
                 </div>
               `).join('')}
             </div>
@@ -1205,14 +1304,14 @@
       root.innerHTML = reactStrip('kano', state.s3React) + docHTML + `
         <div class="btn-row">
           ${doc > 0 ? `<button class="px-btn" onclick="state.s3Doc--;renderScene();">← 上一份</button>` : ''}
-          ${doc < 2 ? `<button class="px-btn gold" onclick="state.s3Doc++;renderScene();">下一份单据 →</button>` : ''}
-          ${allFixed ? `<button class="px-btn green" onclick="go(4)">全部排雷！去谈判桌 →</button>` : ''}
+          ${doc < 2 ? `<button class="px-btn yellow" onclick="state.s3Doc++;renderScene();">下一份单据 →</button>` : ''}
+          ${allFixed ? `<button class="px-btn green" onclick="go(4)">全部核验完毕！去谈判桌 →</button>` : ''}
         </div>
       `;
     }
-    function wrongDoc() {
+    function wrongDoc(msg) {
       tone(210, 0.08, 'sawtooth');
-      state.s3React = { emote: '?', line: '“这一项没毛病，再仔细找找画面里藏着的雷！”', mood: 'bad' };
+      state.s3React = { emote: '?', line: `“${msg}”`, mood: 'bad' };
       renderScene();
     }
     function fixDoc(idx) {
@@ -1221,9 +1320,9 @@
       state.s3Fixed[idx] = true;
       addStats(+5, +10, +5);
       const lines = [
-        '“抓到了！海报角落居然藏着母品牌啤酒标，差点被卡诺全城下架！”',
+        '“抓到了！海报角落居然藏着酒类母牌图标，在卡诺差点全城下架！”',
         '“漂亮！划掉明示年息，盖上 Murabaha 加价销售，教法合规！”',
-        '“好险！在卡诺，连身体乳、化妆品都要过清真（Halal）审查！”',
+        '“好险！在卡诺连身体乳、化妆品都要过清真（Halal）审查！”',
       ];
       state.s3React = { emote: '✓', line: lines[idx], mood: 'ok' };
       if (state.s3Fixed.every(Boolean)) state.stamps.add(3);
@@ -1231,11 +1330,11 @@
       renderScene();
     }
 
-    // ---------------- Scene 4: WhatsApp X-ray + Stop Sales ----------------
+    // ---------------- Scene 4: Unforced Dual-Choice + Optional X-ray ----------------
     const S4_MSGS = [
-      { en: '“Thanks for the deck. We will see.”', cn: 'X光透视：大概率是委婉拒绝！' },
-      { en: '“About the 30% deposit, it is okay.”', cn: 'X光透视：只表示“我听见了”，没答应！' },
-      { en: '“I will revert on the schedule.”', cn: 'X光透视：老板没点头，先拖着！' },
+      { en: '“Thanks for the deck. We will see.”', cn: '真实潜台词：大概率是委婉拒绝！' },
+      { en: '“About the 30% deposit, it is okay.”', cn: '真实潜台词：只表示“听见了”，没答应！' },
+      { en: '“I will revert on the schedule.”', cn: '真实潜台词：老板没点头，先拖着！' },
     ];
     function renderS4(root) {
       if (!state.s4TimerId && state.s4State === 'running') {
@@ -1245,7 +1344,7 @@
           const txt = document.getElementById('s4Txt');
           if (bar && txt) {
             bar.style.width = (state.s4LeftSec / 12) * 100 + '%';
-            txt.textContent = `销售正在给工厂发排产指令... ${state.s4LeftSec.toFixed(1)}s`;
+            txt.textContent = `工厂排产指令待确认... ${state.s4LeftSec.toFixed(1)}s`;
           }
           if (state.s4LeftSec <= 0) {
             clearInterval(state.s4TimerId); state.s4TimerId = null;
@@ -1257,32 +1356,32 @@
         }, 200);
       }
 
-      const decodedAll = state.s4Scratched[0] && state.s4Scratched[1] && state.s4Scratched[2];
-      let react = { emote: '📱', line: '销售小王：“老板稳了！他们说 It is okay，我马上排产！”', mood: '' };
-      if (state.s4State === 'boom') react = { emote: '🏭💨', line: '“完蛋！工厂黑烟滚滚生产了一堆货，对方却压根没签字！”', mood: 'bad' };
-      else if (state.s4State === 'stopped') react = { emote: '📝', line: '“幸亏你及时截停！已发出当天书面纪要，并锁定真签字权！”', mood: 'ok' };
+      let react = { emote: '📱', line: '销售小王：“老板稳了！他们说 It is okay，批准我排产吧！”', mood: '' };
+      if (state.s4State === 'boom') react = { emote: '🏭💨', line: '“完蛋！工厂冒黑烟生产了 3000 箱货，对方却压根没签字！”', mood: 'bad' };
+      else if (state.s4State === 'stopped') react = { emote: '📝', line: '“幸亏没盲目排产！已发出当天书面纪要，并锁定真签字权！”', mood: 'ok' };
 
       root.innerHTML = reactStrip('sales', react) + `
         <div class="wa-shell">
           ${S4_MSGS.map((m, i) => `
-            <div class="wa-msg ${state.s4Scratched[i] ? 'scratched' : ''}" onclick="scratchMsg(${i})">
+            <div class="wa-msg ${state.s4Scratched[i] ? 'scratched' : ''}">
               <div style="font-size:13px;font-weight:700;">${m.en}</div>
               ${state.s4Scratched[i]
                 ? `<span class="xray-tag">${m.cn}</span>`
-                : `<span class="xray-hint">点击刮开英文潜台词</span>`}
+                : `<button class="xray-btn" onclick="scratchMsg(${i})">🔍 查真意</button>`}
             </div>
           `).join('')}
           ${state.s4State === 'running' ? `
             <div class="danger-timer">
-              <div id="s4Txt" style="font-size:11.5px;color:#ffb4b0;font-weight:800;margin-bottom:4px;">销售正在给工厂发排产指令... ${state.s4LeftSec.toFixed(1)}s</div>
+              <div id="s4Txt" style="font-size:11.5px;color:#b71c1c;font-weight:800;margin-bottom:4px;">工厂排产指令待确认... ${state.s4LeftSec.toFixed(1)}s</div>
               <div class="danger-fill" id="s4Bar" style="width:${(state.s4LeftSec/12)*100}%;"></div>
             </div>
-            <button class="px-btn red" onclick="stopSales()" ${decodedAll ? '' : 'disabled'}>
-              ${decodedAll ? '🛑 截停排产 · 发当天书面纪要！' : '先点上方 3 条消息刮出潜台词'}
-            </button>
+            <div class="btn-row">
+              <button class="px-btn blue" onclick="approveSales()">🚀 批准立刻排产</button>
+              <button class="px-btn red" onclick="stopSales()">🛑 暂停·发书面纪要</button>
+            </div>
           ` : ''}
-          ${state.s4State === 'boom' ? `<button class="px-btn gold" onclick="retryS4()">🔄 倒带重来</button>` : ''}
-          ${state.s4State === 'stopped' ? `<button class="px-btn gold" onclick="go(5)">最后一关：终局晚宴 →</button>` : ''}
+          ${state.s4State === 'boom' ? `<button class="px-btn yellow" onclick="retryS4()">🔄 倒带重来</button>` : ''}
+          ${state.s4State === 'stopped' ? `<button class="px-btn green" onclick="go(5)">最后一关：晚宴 →</button>` : ''}
         </div>
       `;
     }
@@ -1290,6 +1389,14 @@
       if (state.s4State !== 'running') return;
       tone(620, 0.04);
       state.s4Scratched[i] = true;
+      renderScene();
+    }
+    function approveSales() {
+      if (state.s4State !== 'running') return;
+      clearTimers();
+      tone(170, 0.2, 'sawtooth');
+      state.s4State = 'boom';
+      addStats(-5, 0, -15);
       renderScene();
     }
     function stopSales() {
@@ -1309,7 +1416,7 @@
       renderScene();
     }
 
-    // ---------------- Scene 5: Resist Giant Red Button (5s) ----------------
+    // ---------------- Scene 5: Spoiler-Free Dinner Trap ----------------
     function renderS5(root) {
       if (!state.s5TimerId && state.s5State === 'tempt') {
         state.s5TimerId = setInterval(() => {
@@ -1317,18 +1424,12 @@
           const el = document.getElementById('s5Count');
           if (el) el.textContent = state.s5Sec.toFixed(1) + 's';
           if (state.s5Sec <= 0) {
-            clearInterval(state.s5TimerId); state.s5TimerId = null;
-            state.s5State = 'won';
-            state.stamps.add(5);
-            tone(660, 0.06); tone(880, 0.1, 'sine', 0.07);
-            addStats(+20, +5, +25);
-            renderHUD();
-            renderScene();
+            winDinner();
           }
         }, 100);
       }
 
-      let react = { emote: '🍽️', line: '晚宴甜点上完了，桌上一直没见账单……（手别痒！）', mood: '' };
+      let react = { emote: '🍽️', line: '晚宴甜点撤下了，服务员端着托盘经过，桌上一直没见账单……', mood: '' };
       if (state.s5State === 'busted') react = { emote: '🗿', line: '“呃……其实我刚才提前把单结了……”（东道主石化丢了面子）', mood: 'bad' };
       else if (state.s5State === 'won') react = { emote: '😄', line: '“早就结完啦，懂规矩！明天一早来签字！”', mood: 'ok' };
 
@@ -1336,27 +1437,37 @@
         <div class="px-paper" style="text-align:center;">
           ${state.s5State === 'tempt' ? `
             <div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:8px;">
-              距离散席还有 <strong id="s5Count" style="color:var(--red);font-family:var(--mono);font-size:16px;">${state.s5Sec.toFixed(1)}s</strong>
+              东道主正在起身致意... <strong id="s5Count" style="color:var(--red);font-family:var(--mono);font-size:16px;">${state.s5Sec.toFixed(1)}s</strong>
             </div>
             <button class="tempt-btn" onclick="pressRedBill()">
-              💳 抢先去前台买单！展现大方！
+              💳 赶紧去前台抢先结账（展现诚意）
             </button>
             <div style="margin-top:12px;text-align:right;">
-              <button style="background:none;border:1px solid #b5a897;color:#6e6356;font-size:11px;padding:3px 7px;cursor:pointer;" onclick="tone(520,0.03)">
-                🙂 坐稳微笑致谢
+              <button style="background:#fff;border:2px solid var(--ink);color:var(--ink);font-size:11px;font-weight:800;padding:4px 8px;cursor:pointer;" onclick="winDinner()">
+                ☕ 坐稳微笑致谢
               </button>
             </div>
           ` : ''}
           ${state.s5State === 'busted' ? `
-            <div style="font-weight:900;color:var(--red);margin-bottom:10px;">手滑抢单，东道主超尴尬！</div>
-            <button class="px-btn gold" onclick="retryS5()">🔄 忍住再试一次</button>
+            <div style="font-weight:900;color:var(--red);margin-bottom:10px;">抢单让主人超尴尬！</div>
+            <button class="px-btn yellow" onclick="retryS5()">🔄 再试一次</button>
           ` : ''}
           ${state.s5State === 'won' ? `
             <div style="font-weight:900;color:var(--green);font-size:16px;margin-bottom:10px;">稳住没抢单！大单明天落袋！</div>
-            <button class="px-btn gold" onclick="go(6)">查看出差护照战报 →</button>
+            <button class="px-btn green" onclick="go(6)">查看出差护照战报 →</button>
           ` : ''}
         </div>
       `;
+    }
+    function winDinner() {
+      if (state.s5State !== 'tempt') return;
+      clearTimers();
+      state.s5State = 'won';
+      state.stamps.add(5);
+      tone(660, 0.06); tone(880, 0.1, 'sine', 0.07);
+      addStats(+20, +5, +25);
+      renderHUD();
+      renderScene();
     }
     function pressRedBill() {
       if (state.s5State !== 'tempt') return;
@@ -1382,7 +1493,7 @@
 
       const stampList = [
         { id: 1, label: 'LAGOS ENTRY · 尊主位/右手' },
-        { id: 2, label: '3RD BRIDGE · 90m 缓冲' },
+        { id: 2, label: '3RD BRIDGE · 留白缓冲' },
         { id: 3, label: 'KANO HALAL · 无息/清真' },
         { id: 4, label: 'X-RAY DEAL · 书面纪要' },
         { id: 5, label: 'NO-BILL MASTER · 不抢单' },
@@ -1390,7 +1501,7 @@
 
       root.innerHTML = `
         <div class="px-paper">
-          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--ink);padding-bottom:8px;">
             <div>
               <div style="font-family:var(--mono);font-size:10px;color:var(--muted);">PASSPORT · NIGERIA MISSION</div>
               <div style="font-size:18px;font-weight:900;">${rank}</div>
@@ -1410,7 +1521,7 @@
             <div><div style="font-size:11px;color:var(--muted);">订单</div><strong style="font-family:var(--mono);font-size:18px;">${state.deal}</strong></div>
           </div>
         </div>
-        <button class="px-btn gold" onclick="resetAll()">🔄 重新撕票出发</button>
+        <button class="px-btn yellow" onclick="resetAll()">🔄 重新撕票出发</button>
       `;
     }
 
@@ -1421,9 +1532,9 @@
         torn: false, s1Sub: 'seat', seats: {0:null,1:null,2:null,3:null}, selectedGuest: null,
         s1React: { emote: '', line: '“请先安排会议室座次，大家准备落座。”', mood: '' }, s1HandDone: false,
         slots: {0:null,1:null,2:null,3:null}, selectedBlock: null, s2Running: false, s2BusPos: 2, s2Clock: '09:00', s2Closed: false, s2Done: false,
-        s2React: { emote: '', line: '“把行程模块放进今天的时间格，点击出发。”', mood: '' },
+        s2React: { emote: '', line: '“把今天想跑的事项放进时间格，点出发。”', mood: '' },
         s3Doc: 0, s3Fixed: [false, false, false],
-        s3React: { emote: '', line: '“这三份北方文件有问题，直接点出雷点处理掉。”', mood: '' },
+        s3React: { emote: '', line: '“请逐份核验发往北方卡诺的 3 份文件。”', mood: '' },
         s4Scratched: {0:false,1:false,2:false}, s4LeftSec: 12.0, s4State: 'running',
         s5Sec: 5.0, s5State: 'tempt',
       });
