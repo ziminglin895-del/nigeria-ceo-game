@@ -3,21 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CEO 尼日利亚出差：同步通关手账 | 像素互动版</title>
+  <title>出差尼日利亚：48小时签单模拟</title>
   <style>
     :root {
-      --bg-sky: #78c8ff;
-      --bg-grass: #63c74d;
-      --bg-earth: #8b5a2b;
-      --parchment: #fff5dc;
-      --parchment-dark: #f2dfb3;
-      --ink: #2c1b12;
-      --brown: #5c3422;
-      --red: #d63333;
-      --gold: #f5b700;
-      --cyan: #2ce8c6;
-      --green: #2ea043;
-      --panel-shadow: 0 6px 0 #1f120b;
+      --bg: #0e1116;
+      --surface: #171c24;
+      --surface-2: #1f2631;
+      --border: #2c3545;
+      --ivory: #f6f1e7;
+      --ivory-ink: #1b1917;
+      --text: #eef2f6;
+      --muted: #8b95a5;
+      --gold: #d8a856;
+      --gold-dim: rgba(216, 168, 86, 0.14);
+      --ok: #1fa67a;
+      --ok-bg: rgba(31, 166, 122, 0.14);
+      --bad: #dc4c46;
+      --bad-bg: rgba(220, 76, 70, 0.14);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
     * {
@@ -27,575 +30,536 @@
 
     body {
       margin: 0;
-      padding: 0;
       min-height: 100vh;
-      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
-      color: var(--ink);
-      background:
-        linear-gradient(180deg, #74c7ff 0%, #a8e4ff 54%, #67cb52 54%, #67cb52 86%, #7d4e2d 86%, #59351d 100%);
-      background-attachment: fixed;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      font-size: 14px;
+      line-height: 1.55;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      align-items: center;
+      padding-bottom: 28px;
     }
 
-    /* Pixel Clouds & Top Banner */
-    .top-marquee {
-      width: 100%;
-      background: repeating-linear-gradient(
-        90deg,
-        #c81e1e 0px, #c81e1e 20px,
-        #181818 20px, #181818 40px
-      );
-      height: 14px;
-      border-bottom: 3px solid #181818;
-    }
-
-    .app-shell {
-      width: 100%;
-      max-width: 960px;
-      padding: 12px 14px 40px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    /* Pixel Card Base */
-    .px-box {
-      background: var(--parchment);
-      border: 4px solid #181818;
-      box-shadow: 4px 4px 0 #181818;
-      position: relative;
-    }
-
-    /* Persistent HUD */
+    /* Compact Sticky Executive HUD */
     .hud {
-      background: #231710;
-      color: #fff5dc;
-      border: 4px solid #181818;
-      box-shadow: 4px 4px 0 rgba(0,0,0,0.45);
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(14, 17, 22, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px 6px;
     }
 
-    .hud-top {
+    .hud-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
-    .hud-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 900;
-      font-size: 15px;
-      letter-spacing: 0.5px;
-      color: var(--gold);
-    }
-
-    .sound-btn {
-      background: #3d281c;
-      color: #fff5dc;
-      border: 2px solid #fff5dc;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 2px 2px 0 #000;
-    }
-    .sound-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 #000; }
-
-    .stats-grid {
+    .stats-inline {
+      flex: 1;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
 
-    .stat-item {
-      background: #352218;
-      border: 2px solid #5c3c2a;
-      padding: 6px 8px;
+    .stat-pill {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
 
-    .stat-label {
+    .stat-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 4px;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
     }
 
-    .stat-bar-bg {
-      height: 12px;
-      background: #140c08;
-      border: 2px solid #000;
+    .stat-meta strong {
+      color: var(--text);
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-track {
+      height: 4px;
+      background: #252c38;
+      border-radius: 2px;
       overflow: hidden;
     }
 
-    .stat-bar-fill {
+    .stat-fill {
       height: 100%;
-      transition: width 0.4s ease, background-color 0.3s ease;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* PPT Sync Navigation Bar */
-    .sync-nav {
+    .mute-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 6px;
+      height: 28px;
+      padding: 0 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .mute-btn.on { color: var(--gold); border-color: rgba(216, 168, 86, 0.45); }
+
+    .nav-strip {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: thin;
+      margin-top: 7px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
     }
+    .nav-strip::-webkit-scrollbar { display: none; }
 
-    .nav-pill {
+    .nav-tab {
       flex: 0 0 auto;
-      background: #3d281c;
-      color: #e9d7b0;
-      border: 2px solid #000;
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 700;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
       cursor: pointer;
-      transition: transform 0.1s;
+      white-space: nowrap;
     }
-    .nav-pill.active {
-      background: var(--gold);
-      color: #181818;
-      box-shadow: 2px 2px 0 #000;
+    .nav-tab.active {
+      background: var(--gold-dim);
+      border-color: rgba(216, 168, 86, 0.5);
+      color: var(--gold);
     }
-    .nav-pill.done::after {
-      content: " ✓";
-      color: #2ce8c6;
-    }
-    .nav-pill.active.done::after {
-      color: #181818;
+    .nav-tab.done {
+      color: var(--ok);
     }
 
-    /* Main Stage Container */
-    .stage-card {
-      padding: 18px 18px 22px;
-      min-height: 430px;
+    /* Main Stage */
+    .stage {
+      padding: 14px 12px 0;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
+      flex: 1;
+      animation: fadeUp 0.2s ease;
     }
 
-    .stage-badge-row {
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stage-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .ppt-tag {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    h1, h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+
+    .lead {
+      margin: 0;
+      font-size: 13.5px;
+      color: #b7c0ce;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    /* Ivory Paper Artifact */
+    .ivory-card {
+      background: var(--ivory);
+      color: var(--ivory-ink);
+      border-radius: 8px;
+      border: 1px solid #d7cbb8;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+      padding: 16px;
+    }
+
+    /* Boarding Pass */
+    .pass-route {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
+      margin: 12px 0;
+      font-family: var(--mono);
+    }
+    .airport-code {
+      font-size: 24px;
+      font-weight: 800;
+      color: #141414;
+      letter-spacing: 0.04em;
+    }
+    .airport-sub {
+      font-size: 11px;
+      color: #6b6257;
+      font-family: sans-serif;
+    }
+    .route-line {
+      flex: 1;
+      height: 1px;
+      background: repeating-linear-gradient(90deg, #8b7e6d 0 5px, transparent 5px 9px);
+      margin: 0 12px;
+      position: relative;
+    }
+    .pass-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      border-top: 1px dashed #c8bca8;
+      padding-top: 12px;
+      font-size: 12px;
+    }
+    .pass-grid span { display: block; color: #756b5e; font-size: 11px; }
+    .pass-grid strong { color: #1b1917; font-weight: 700; }
+
+    /* Option Buttons */
+    .opt-list {
+      display: flex;
+      flex-direction: column;
       gap: 8px;
-      border-bottom: 3px dashed #c8ad7f;
-      padding-bottom: 10px;
     }
 
-    .stage-pill {
-      background: var(--brown);
-      color: #fff5dc;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: 800;
-      border: 2px solid #181818;
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 13px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover { border-color: #4b576d; }
+    .opt-btn.selected {
+      background: var(--gold-dim);
+      border-color: var(--gold);
+      color: #fff;
+    }
+    .opt-btn .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      flex-shrink: 0;
     }
 
-    .ppt-ref {
-      background: var(--cyan);
-      color: #181818;
-      padding: 3px 9px;
-      font-size: 12px;
-      font-weight: 800;
-      border: 2px solid #181818;
-    }
-
-    .stage-title {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 900;
-      color: var(--brown);
-    }
-
-    .stage-desc {
-      margin: 0;
-      font-size: 15px;
-      line-height: 1.6;
-      color: #3d271b;
-    }
-
-    /* Buttons */
-    .px-btn {
-      background: var(--gold);
-      color: #181818;
-      border: 3px solid #181818;
-      box-shadow: 4px 4px 0 #181818;
-      padding: 10px 18px;
-      font-size: 15px;
-      font-weight: 900;
+    /* Primary & Secondary CTAs */
+    .btn {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.08s;
+      padding: 10px 16px;
+      transition: opacity 0.15s, transform 0.08s;
     }
-    .px-btn:hover { filter: brightness(1.04); }
-    .px-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #181818; }
-    .px-btn.primary { background: #ff5252; color: #fff; }
-    .px-btn.green { background: var(--green); color: #fff; }
-    .px-btn.secondary { background: #e8d5ad; color: #2c1b12; }
-    .px-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn:active { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-gold { background: var(--gold); color: #14120e; }
+    .btn-ghost { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-bad { background: var(--bad); color: #fff; }
 
-    /* Feedback Banner */
-    .feedback-box {
-      border: 3px solid #181818;
-      padding: 12px 14px;
-      font-size: 14px;
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-row > .btn { flex: 1; }
+
+    /* Feedback Verdict */
+    .verdict {
+      border-radius: 8px;
+      padding: 12px 13px;
+      font-size: 13px;
       line-height: 1.55;
-      animation: popIn 0.22s ease;
+      border: 1px solid;
+      animation: fadeUp 0.18s ease;
     }
-    .feedback-box.ok { background: #dff8e5; border-color: #1c6b2d; }
-    .feedback-box.warn { background: #ffe4e1; border-color: #a11d1d; }
-    .feedback-box.info { background: #fff0c2; border-color: #9e6b00; }
+    .verdict.ok { background: var(--ok-bg); border-color: rgba(31, 166, 122, 0.5); color: #d5f5ea; }
+    .verdict.bad { background: var(--bad-bg); border-color: rgba(220, 76, 70, 0.5); color: #fbd8d6; }
+    .verdict-title { font-weight: 700; margin-bottom: 3px; font-size: 13.5px; }
 
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.97) translateY(4px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-6px); }
-      40% { transform: translateX(6px); }
-      60% { transform: translateX(-4px); }
-      80% { transform: translateX(4px); }
-    }
-    .shake { animation: shake 0.36s ease; }
-
-    /* Stage 1: Card Bench */
-    .biz-card {
-      background: #fffdf7;
-      border: 3px solid #181818;
-      box-shadow: 5px 5px 0 #b89c6d;
-      padding: 14px 16px;
-      max-width: 360px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-    }
-    .chip {
-      background: #fff;
-      border: 3px solid #181818;
-      padding: 8px 12px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 2px 2px 0 #181818;
-    }
-    .chip.selected {
-      background: var(--cyan);
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0 #181818;
-    }
-    .hand-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-    .hand-card {
-      background: #fff;
-      border: 3px solid #181818;
-      padding: 10px 6px;
-      text-align: center;
-      cursor: pointer;
-      font-weight: 800;
-      font-size: 13px;
-    }
-    .hand-card.selected {
-      background: #ffe885;
-      box-shadow: 3px 3px 0 #181818;
-    }
-
-    /* Stage 2: Danfo Timeline */
-    .timeline-track {
-      background: #2b211b;
-      border: 4px solid #181818;
-      padding: 12px;
-      color: #fff;
-      position: relative;
-    }
-    .road-strip {
-      height: 52px;
-      background: #474747;
-      border: 3px solid #181818;
-      position: relative;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-    .jam-zone {
-      position: absolute;
-      left: 52%;
-      width: 24%;
-      height: 100%;
-      background: repeating-linear-gradient(45deg, rgba(214,51,51,0.55), rgba(214,51,51,0.55) 8px, rgba(0,0,0,0.4) 8px, rgba(0,0,0,0.4) 16px);
-      border-left: 2px dashed #ff9999;
-      border-right: 2px dashed #ff9999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 900;
-      color: #ffe5e5;
-      text-align: center;
-    }
-    .danfo-bus {
-      position: relative;
-      left: 2%;
-      z-index: 3;
-      transition: left 1.1s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .schedule-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 8px;
-    }
-    .sched-block {
-      background: #fff;
-      border: 3px solid #181818;
-      padding: 9px 10px;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 800;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .sched-block.active {
-      background: #d2f8d2;
-      box-shadow: 3px 3px 0 #181818;
-    }
-
-    /* Stage 3: Kano Inspection Desk */
-    .conveyor-desk {
-      background: #3b2a22;
-      border: 4px solid #181818;
-      padding: 16px;
-      color: #fff5dc;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-    .inspect-item {
-      background: #fff5dc;
-      color: #181818;
-      border: 4px solid #181818;
-      box-shadow: 4px 4px 0 #000;
-      padding: 14px 16px;
-      width: 100%;
-      max-width: 440px;
-      text-align: center;
-      position: relative;
-    }
-    .stamp-mark {
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      border: 4px solid;
-      padding: 3px 8px;
-      font-weight: 900;
-      font-size: 14px;
-      transform: rotate(-10deg);
-      background: rgba(255,255,255,0.9);
-    }
-
-    /* Stage 4: RPG Battle */
-    .battle-arena {
-      background: linear-gradient(180deg, #253b59 0%, #3a5a40 68%, #283618 68%);
-      border: 4px solid #181818;
-      padding: 14px;
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .battle-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .actor-card {
-      background: rgba(24, 24, 24, 0.82);
-      border: 3px solid #fff5dc;
-      padding: 8px 12px;
-      min-width: 160px;
-      font-size: 13px;
-    }
-
-    /* Stage 5: Decoder Matching */
-    .decoder-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .dec-col {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .dec-node {
-      background: #fff;
-      border: 3px solid #181818;
+    /* Stage 2: Timeline Ticker */
+    .ticker-box {
+      background: #0b0e13;
+      border: 1px solid var(--border);
+      border-radius: 8px;
       padding: 10px 12px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: left;
-      box-shadow: 2px 2px 0 #181818;
-    }
-    .dec-node.selected { background: var(--gold); }
-    .dec-node.matched { background: #c5f7d0; border-color: #1c6b2d; cursor: default; }
-
-    /* Stage 6: Banquet Minesweeper */
-    .banquet-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-      gap: 10px;
-    }
-    .table-item {
-      background: #fff;
-      border: 3px solid #181818;
-      padding: 12px 10px;
-      cursor: pointer;
-      text-align: center;
+      font-family: var(--mono);
+      font-size: 12px;
       display: flex;
       flex-direction: column;
       gap: 6px;
-      align-items: center;
-      box-shadow: 3px 3px 0 #181818;
     }
-    .table-item.keep { background: #d6f8df; border-color: #1c6b2d; }
-    .table-item.reject { background: #ffe0dc; border-color: #a11d1d; }
+    .tick-row {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      opacity: 0;
+      animation: fadeUp 0.25s ease forwards;
+    }
+    .tick-time { color: var(--gold); flex-shrink: 0; }
+    .tick-ok { color: #7ae2be; }
+    .tick-bad { color: #ff8e89; }
 
-    .footer-actions {
+    /* Stage 3: Tinder-style Swipe Deck */
+    .swipe-stage {
+      position: relative;
+      height: 255px;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .swipe-card {
+      position: absolute;
+      inset: 0;
+      background: var(--ivory);
+      color: var(--ivory-ink);
+      border-radius: 10px;
+      border: 1px solid #d7cbb8;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: grab;
+      will-change: transform;
+    }
+    .swipe-card:active { cursor: grabbing; }
+    .swipe-stamp {
+      position: absolute;
+      top: 14px;
+      padding: 4px 10px;
+      border: 2px solid;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .swipe-stamp.pass { right: 16px; color: var(--ok); border-color: var(--ok); transform: rotate(8deg); }
+    .swipe-stamp.stop { left: 16px; color: var(--bad); border-color: var(--bad); transform: rotate(-8deg); }
+
+    /* Stage 5: WhatsApp Dark Chat */
+    .chat-box {
+      background: #0b141a;
+      border: 1px solid #222e35;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .chat-header {
+      background: #1f2c34;
+      padding: 9px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: auto;
-      padding-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .chat-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
       gap: 10px;
+    }
+    .bubble {
+      max-width: 90%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      position: relative;
+    }
+    .bubble.in {
+      align-self: flex-start;
+      background: #202c33;
+      color: #e9edef;
+      border-top-left-radius: 2px;
+    }
+    .bubble.out {
+      align-self: flex-end;
+      background: #005c4b;
+      color: #e9edef;
+      border-top-right-radius: 2px;
+    }
+    .bubble-sender {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+    .decode-pills {
+      display: flex;
       flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+    .dec-pill {
+      background: #141c21;
+      border: 1px solid #354650;
+      color: #cbd5e1;
+      font-size: 11.5px;
+      padding: 4px 9px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+    .dec-pill.picked {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #14120e;
+      font-weight: 700;
     }
 
-    @media (max-width: 600px) {
-      .stats-grid { grid-template-columns: 1fr; }
-      .decoder-grid { grid-template-columns: 1fr; }
-      .stage-title { font-size: 19px; }
+    /* Finale Poster */
+    .rank-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--gold);
+      border: 1px solid rgba(216, 168, 86, 0.45);
+      background: var(--gold-dim);
+      padding: 6px 18px;
+      border-radius: 8px;
+      margin-bottom: 8px;
     }
+    .score-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .score-cell {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .score-cell span { display: block; font-size: 11px; color: var(--muted); }
+    .score-cell strong { font-family: var(--mono); font-size: 20px; color: #fff; }
   </style>
 </head>
 <body>
-  <div class="top-marquee"></div>
-  <div class="app-shell">
-    <!-- Persistent Top Pixel HUD -->
+  <div class="app">
     <header class="hud">
-      <div class="hud-top">
-        <div class="hud-brand">
-          <svg width="26" height="26" viewBox="0 0 16 16" shape-rendering="crispEdges">
-            <rect x="3" y="1" width="10" height="3" fill="#ff5252"/>
-            <rect x="4" y="4" width="8" height="5" fill="#ffd1a9"/>
-            <rect x="5" y="5" width="2" height="2" fill="#181818"/>
-            <rect x="9" y="5" width="2" height="2" fill="#181818"/>
-            <rect x="3" y="9" width="10" height="5" fill="#2ce8c6"/>
-            <rect x="5" y="14" width="2" height="2" fill="#181818"/>
-            <rect x="9" y="14" width="2" height="2" fill="#181818"/>
-          </svg>
-          <span>CEO 尼日利亚出差 · 同步通关手账</span>
+      <div class="hud-row">
+        <div class="stats-inline">
+          <div class="stat-pill">
+            <div class="stat-meta"><span>商誉</span><strong id="v-rep">60</strong></div>
+            <div class="stat-track"><div id="b-rep" class="stat-fill" style="width:60%;background:var(--gold);"></div></div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-meta"><span>合规</span><strong id="v-comp">80</strong></div>
+            <div class="stat-track"><div id="b-comp" class="stat-fill" style="width:80%;background:var(--ok);"></div></div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-meta"><span>签单</span><strong id="v-deal">10</strong></div>
+            <div class="stat-track"><div id="b-deal" class="stat-fill" style="width:10%;background:#4c9aff;"></div></div>
+          </div>
         </div>
-        <button id="soundToggle" class="sound-btn" onclick="toggleSound()">🔊 8-bit 音效：开</button>
+        <button id="muteBtn" class="mute-btn" onclick="toggleAudio()">静音</button>
       </div>
-
-      <div class="stats-grid">
-        <div class="stat-item">
-          <div class="stat-label"><span>👑 商誉体面</span><span id="val-rep">60</span></div>
-          <div class="stat-bar-bg"><div id="bar-rep" class="stat-bar-fill" style="width:60%;background:#f5b700;"></div></div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-label"><span>🛡️ 合规底线</span><span id="val-comp">80</span></div>
-          <div class="stat-bar-bg"><div id="bar-comp" class="stat-bar-fill" style="width:80%;background:#2ce8c6;"></div></div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-label"><span>📜 签约进度</span><span id="val-deal">10</span></div>
-          <div class="stat-bar-bg"><div id="bar-deal" class="stat-bar-fill" style="width:10%;background:#63c74d;"></div></div>
-        </div>
-      </div>
-
-      <nav class="sync-nav" id="syncNav"></nav>
+      <nav class="nav-strip" id="navStrip"></nav>
     </header>
 
-    <!-- Main Interactive Stage -->
-    <main class="px-box stage-card" id="stageContainer"></main>
+    <main class="stage" id="stageRoot"></main>
   </div>
 
   <script>
-    // ---------------- Audio Engine (Web Audio API 8-bit) ----------------
-    let soundOn = true;
+    // Subtle tactile audio (muted by default for classroom / silent mobile friendliness, toggleable)
+    let soundEnabled = false;
     let audioCtx = null;
-    function getCtx() {
-      if (!audioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) audioCtx = new AC();
-      }
-      return audioCtx;
+    function beep(freq, dur = 0.045, type = 'sine', delay = 0) {
+      if (!soundEnabled) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+      g.gain.setValueAtTime(0.035, audioCtx.currentTime + delay);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
+      o.connect(g);
+      g.connect(audioCtx.destination);
+      o.start(audioCtx.currentTime + delay);
+      o.stop(audioCtx.currentTime + delay + dur);
     }
-    function playTone(freq, dur = 0.08, type = 'square', delay = 0) {
-      if (!soundOn) return;
-      const ctx = getCtx();
-      if (!ctx) return;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
-      gain.gain.setValueAtTime(0.06, ctx.currentTime + delay);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + dur);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(ctx.currentTime + delay);
-      osc.stop(ctx.currentTime + delay + dur);
-    }
-    function sfxClick() { playTone(520, 0.05, 'square'); }
-    function sfxGood() { playTone(523, 0.08, 'square', 0); playTone(659, 0.08, 'square', 0.08); playTone(784, 0.14, 'square', 0.16); }
-    function sfxBad() { playTone(220, 0.12, 'sawtooth', 0); playTone(165, 0.22, 'sawtooth', 0.12); }
-    function sfxStamp() { playTone(140, 0.09, 'triangle', 0); }
-
-    function toggleSound() {
-      soundOn = !soundOn;
-      document.getElementById('soundToggle').textContent = soundOn ? '🔊 8-bit 音效：开' : '🔇 8-bit 音效：关';
-      if (soundOn) sfxClick();
+    function toggleAudio() {
+      soundEnabled = !soundEnabled;
+      const b = document.getElementById('muteBtn');
+      b.textContent = soundEnabled ? '音效开' : '静音';
+      b.className = 'mute-btn' + (soundEnabled ? ' on' : '');
+      if (soundEnabled) beep(580, 0.04);
     }
 
-    // ---------------- Global State ----------------
     const STAGES = [
-      { id: 0, nav: '0.启程', ppt: '封面 / P1-P3' },
-      { id: 1, nav: '1.名片礼仪', ppt: '第一站 · P6-P7' },
-      { id: 2, nav: '2.跨岛排程', ppt: '第一站 · P8-P9' },
-      { id: 3, nav: '3.卡诺安检', ppt: '第二站 · P11-P12' },
-      { id: 4, nav: '4.破局晚宴', ppt: '第二站 · P13' },
-      { id: 5, nav: '5.潜台词雷达', ppt: '第三站 · P15-P16' },
-      { id: 6, nav: '6.饭局扫雷', ppt: '第三站 · P17' },
-      { id: 7, nav: '7.通关评级', ppt: '总结 · P18-P20' },
+      { id: 0, label: '登机', ppt: '封面 · P1-P3' },
+      { id: 1, label: '1·称呼', ppt: '第一站 · P6-P7' },
+      { id: 2, label: '2·排程', ppt: '第一站 · P8-P9' },
+      { id: 3, label: '3·卡诺快审', ppt: '第二站 · P11-P12' },
+      { id: 4, label: '4·破局', ppt: '第二站 · P13' },
+      { id: 5, label: '5·群聊破译', ppt: '第三站 · P15-P16' },
+      { id: 6, label: '6·终局暗礁', ppt: '第三站 · P17' },
+      { id: 7, label: '战报', ppt: '总结 · P18-P20' },
     ];
 
     const state = {
@@ -603,591 +567,661 @@
       rep: 60,
       comp: 80,
       deal: 10,
-      completed: new Set(),
+      done: new Set(),
       // Stage 1
-      s1Chips: new Set(),
+      s1Title: null,
       s1Hand: null,
-      s1Done: false,
+      s1Verdict: null,
       s1Passed: false,
-      s1LastFeedback: '',
       // Stage 2
-      s2Blocks: new Set(['sign10']),
-      s2Done: false,
+      s2Plan: null,
+      s2Verdict: null,
+      s2Passed: false,
       // Stage 3
-      s3Index: 0,
-      s3Results: [],
+      s3Idx: 0,
+      s3History: [],
       // Stage 4
       s4Turn: 0,
-      s4Log: [],
+      s4Logs: [],
       // Stage 5
-      s5SelectedLeft: null,
-      s5Matched: {},
-      s5Stamped: false,
+      s5Decoded: {},
+      s5Reply: null,
+      s5Verdict: null,
       // Stage 6
-      s6Choices: { 0: 'reject', 1: 'keep', 2: 'reject', 3: 'keep', 4: 'keep' },
-      s6Done: false,
+      s6Idx: 0,
+      s6Verdicts: [],
     };
 
-    function clamp(n) { return Math.max(0, Math.min(100, n)); }
-    function applyDelta(dRep, dComp, dDeal) {
-      state.rep = clamp(state.rep + dRep);
-      state.comp = clamp(state.comp + dComp);
-      state.deal = clamp(state.deal + dDeal);
-      updateHUD();
+    function clamp(v) { return Math.max(0, Math.min(100, v)); }
+    function delta(r, c, d) {
+      state.rep = clamp(state.rep + r);
+      state.comp = clamp(state.comp + c);
+      state.deal = clamp(state.deal + d);
+      renderHUD();
     }
 
-    function updateHUD() {
-      document.getElementById('val-rep').textContent = state.rep;
-      document.getElementById('bar-rep').style.width = state.rep + '%';
-      document.getElementById('val-comp').textContent = state.comp;
-      document.getElementById('bar-comp').style.width = state.comp + '%';
-      document.getElementById('val-deal').textContent = state.deal;
-      document.getElementById('bar-deal').style.width = state.deal + '%';
+    function renderHUD() {
+      document.getElementById('v-rep').textContent = state.rep;
+      document.getElementById('b-rep').style.width = state.rep + '%';
+      document.getElementById('v-comp').textContent = state.comp;
+      document.getElementById('b-comp').style.width = state.comp + '%';
+      document.getElementById('v-deal').textContent = state.deal;
+      document.getElementById('b-deal').style.width = state.deal + '%';
 
-      const nav = document.getElementById('syncNav');
+      const nav = document.getElementById('navStrip');
       nav.innerHTML = '';
-      STAGES.forEach((st) => {
+      STAGES.forEach((s) => {
         const btn = document.createElement('button');
-        btn.className = 'nav-pill' + (state.stage === st.id ? ' active' : '') + (state.completed.has(st.id) ? ' done' : '');
-        btn.textContent = st.nav;
-        btn.onclick = () => { sfxClick(); goStage(st.id); };
+        btn.className = 'nav-tab' + (state.stage === s.id ? ' active' : '') + (state.done.has(s.id) ? ' done' : '');
+        btn.textContent = s.label;
+        btn.onclick = () => { beep(480, 0.03); go(s.id); };
         nav.appendChild(btn);
       });
     }
 
-    function goStage(idx) {
+    function go(idx) {
       state.stage = idx;
-      updateHUD();
+      renderHUD();
+      renderStage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetAll() {
+      beep(520, 0.04);
+      Object.assign(state, {
+        stage: 0, rep: 60, comp: 80, deal: 10, done: new Set(),
+        s1Title: null, s1Hand: null, s1Verdict: null, s1Passed: false,
+        s2Plan: null, s2Verdict: null, s2Passed: false,
+        s3Idx: 0, s3History: [],
+        s4Turn: 0, s4Logs: [],
+        s5Decoded: {}, s5Reply: null, s5Verdict: null,
+        s6Idx: 0, s6Verdicts: [],
+      });
+      renderHUD();
       renderStage();
     }
 
-    function resetGame() {
-      sfxClick();
-      state.stage = 0;
-      state.rep = 60;
-      state.comp = 80;
-      state.deal = 10;
-      state.completed = new Set();
-      state.s1Chips = new Set(); state.s1Hand = null; state.s1Done = false; state.s1Passed = false; state.s1LastFeedback = '';
-      state.s2Blocks = new Set(['sign10']); state.s2Done = false;
-      state.s3Index = 0; state.s3Results = [];
-      state.s4Turn = 0; state.s4Log = [];
-      state.s5SelectedLeft = null; state.s5Matched = {}; state.s5Stamped = false;
-      state.s6Choices = { 0: 'reject', 1: 'keep', 2: 'reject', 3: 'keep', 4: 'keep' }; state.s6Done = false;
-      updateHUD();
-      renderStage();
+    function stageHeader(kicker) {
+      const s = STAGES[state.stage];
+      return `
+        <div class="stage-head">
+          <span class="kicker">${kicker}</span>
+          <span class="ppt-tag">PPT ${s.ppt}</span>
+        </div>
+      `;
     }
 
-    // ---------------- Stage Renderers ----------------
     function renderStage() {
-      const el = document.getElementById('stageContainer');
-      const st = STAGES[state.stage];
-      const header = `
-        <div class="stage-badge-row">
-          <span class="stage-pill">${st.nav}</span>
-          <span class="ppt-ref">📺 对应 PPT：${st.ppt}</span>
-        </div>
-      `;
-
-      if (state.stage === 0) {
-        el.innerHTML = header + `
-          <div style="text-align:center; padding: 10px 0;">
-            <svg width="88" height="88" viewBox="0 0 16 16" shape-rendering="crispEdges">
-              <rect x="4" y="1" width="8" height="2" fill="#2c1b12"/>
-              <rect x="3" y="3" width="10" height="6" fill="#ffd1a9"/>
-              <rect x="5" y="5" width="2" height="2" fill="#181818"/>
-              <rect x="9" y="5" width="2" height="2" fill="#181818"/>
-              <rect x="2" y="9" width="12" height="5" fill="#d63333"/>
-              <rect x="6" y="9" width="4" height="5" fill="#fff5dc"/>
-              <rect x="5" y="14" width="2" height="2" fill="#181818"/>
-              <rect x="9" y="14" width="2" height="2" fill="#181818"/>
-            </svg>
-            <h1 class="stage-title" style="font-size:26px; margin-top:6px;">欢迎登机：从拉各斯到卡诺</h1>
-            <p class="stage-desc" style="max-width:600px; margin:10px auto;">
-              你是一名首次出访尼日利亚的中国女性 CEO。接下来你将沿着 <b>拉各斯 → 卡诺 → 谈判桌</b> 闯过 6 个实战互动关卡。<br/>
-              你可以跟着课堂 PPT 节奏点上方导航跳转，也可以一口气通关！
-            </p>
-            <div style="margin-top:18px;">
-              <button class="px-btn primary" onclick="sfxGood(); goStage(1);">▶ GAME START · 领取任务</button>
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      if (state.stage === 1) renderStage1(el, header);
-      else if (state.stage === 2) renderStage2(el, header);
-      else if (state.stage === 3) renderStage3(el, header);
-      else if (state.stage === 4) renderStage4(el, header);
-      else if (state.stage === 5) renderStage5(el, header);
-      else if (state.stage === 6) renderStage6(el, header);
-      else renderFinale(el, header);
+      const root = document.getElementById('stageRoot');
+      if (state.stage === 0) return renderCover(root);
+      if (state.stage === 1) return renderS1(root);
+      if (state.stage === 2) return renderS2(root);
+      if (state.stage === 3) return renderS3(root);
+      if (state.stage === 4) return renderS4(root);
+      if (state.stage === 5) return renderS5(root);
+      if (state.stage === 6) return renderS6(root);
+      return renderFinale(root);
     }
 
-    // --- Stage 1: 名片递交台 ---
-    function renderStage1(el, header) {
-      const chips = ['Chief', 'Dr.', 'Mr.', 'Adeyemi', 'Adebayo'];
-      const order = ['Chief', 'Dr.', 'Mr.', 'Adebayo', 'Adeyemi'];
-      const previewList = order.filter(c => state.s1Chips.has(c));
-      const previewText = previewList.length ? previewList.join(' ') : '（尚未选择，请点击上方词块）';
-      const hands = [
-        { id: 'left', label: '只用左手递', icon: '🤚' },
-        { id: 'right', label: '右手递接', icon: '👉' },
-        { id: 'both', label: '双手奉上', icon: '🙌' },
+    // --- Stage 0: Executive Boarding Pass ---
+    function renderCover(root) {
+      root.innerHTML = stageHeader('EXECUTIVE BRIEFING') + `
+        <h1>出差尼日利亚：48小时签单模拟</h1>
+        <p class="lead">你作为中方女性 CEO 首次带队赴西非洽谈 $2.4M 供货协议。6 个真实商务切面，每一步都直接影响商誉、合规底线与最终签单。</p>
+        <div class="ivory-card">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:#756b5e;font-weight:700;">
+            <span>BOARDING PASS · BUSINESS</span>
+            <span style="font-family:var(--mono);">FLT NG-48H</span>
+          </div>
+          <div class="pass-route">
+            <div><div class="airport-code">PVG</div><div class="airport-sub">上海出发</div></div>
+            <div class="route-line"></div>
+            <div><div class="airport-code">LOS</div><div class="airport-sub">拉各斯</div></div>
+            <div class="route-line"></div>
+            <div><div class="airport-code">KAN</div><div class="airport-sub">卡诺</div></div>
+          </div>
+          <div class="pass-grid">
+            <div><span>出访身份</span><strong>中国企业女性 CEO</strong></div>
+            <div><span>核心目标</span><strong>拿下 $2.4M 经销协议</strong></div>
+            <div><span>南方重点</span><strong>等级 · 头衔 · 跨岛节奏</strong></div>
+            <div><span>北方重点</span><strong>教法 · 禁酒 · 女性授权</strong></div>
+          </div>
+        </div>
+        <button class="btn btn-gold" onclick="beep(620,0.05); go(1);">开始 48 小时行程</button>
+      `;
+    }
+
+    // --- Stage 1: Lagos Card & Salutation ---
+    function renderS1(root) {
+      const titles = [
+        { id: 'mr', text: 'Mr. Okafor', sub: '简洁国际通用敬称' },
+        { id: 'dr', text: 'Chief Dr. Okafor', sub: '酋长 + 博士 + 姓氏' },
+        { id: 'engr', text: 'Chief Engr. Okafor', sub: '酋长 + 工程师 + 姓氏' },
+        { id: 'first', text: 'Babatunde', sub: '直接称呼名字拉近距离' },
       ];
-      el.innerHTML = header + `
-        <h2 class="stage-title">关卡 1 · 拉各斯名片递交台</h2>
-        <p class="stage-desc">对方是本地核心合作方，名片如下。请先拼出<b>得体的口头称呼</b>，再选择<b>递接名片的手势</b>：</p>
-        <div class="biz-card">
-          <div style="font-size:11px; color:#8b5a2b; font-weight:800;">LAGOS COMMERCIAL PARTNER</div>
-          <div style="font-size:19px; font-weight:900; margin:4px 0;">Chief Dr. Adebayo Adeyemi</div>
-          <div style="font-size:12px; color:#555;">Chairman · Victoria Island Holdings</div>
+      const hands = [
+        { id: 'left', text: '左手接过名片，顺手放进西装口袋' },
+        { id: 'right_look', text: '右手接过，当场停顿两秒细看一眼再收好' },
+        { id: 'write', text: '双手接过，立刻在名片背面记下对方手机号' },
+      ];
+      root.innerHTML = stageHeader('STOP 01 · LAGOS') + `
+        <h2>拉各斯首会：称呼与名片</h2>
+        <p class="lead">对方集团董事总经理递来名片。请先判断正确的口头称呼，再选定接名片的动作。</p>
+        <div class="ivory-card" style="text-align:center;">
+          <div style="font-size:10.5px;letter-spacing:0.1em;color:#756b5e;font-weight:700;">VICTORIA ISLAND HOLDINGS · LAGOS</div>
+          <div style="font-size:18px;font-weight:800;margin:6px 0 3px;">Chief Engr. Babatunde Okafor</div>
+          <div style="font-size:12px;color:#5c5347;">Group Managing Director</div>
         </div>
-        <div>
-          <div style="font-size:13px; font-weight:800; margin-bottom:6px;">① 点选称呼词块（可多选组合，注意不要重复叠加 Mr.）：</div>
-          <div class="chip-row">
-            ${chips.map(c => `<button class="chip ${state.s1Chips.has(c) ? 'selected' : ''}" onclick="toggleS1Chip('${c}')">${c}</button>`).join('')}
-          </div>
-          <div style="margin-top:8px; background:#fff; border:2px dashed #8b5a2b; padding:7px 10px; text-align:center; font-size:14px; font-weight:800;">
-            当前拼出称呼：<span style="color:#8b1e1a;">${previewText}</span>
-          </div>
-        </div>
-        <div>
-          <div style="font-size:13px; font-weight:800; margin-bottom:6px;">② 选择递接名片手势：</div>
-          <div class="hand-grid">
-            ${hands.map(h => `<div class="hand-card ${state.s1Hand === h.id ? 'selected' : ''}" onclick="selectS1Hand('${h.id}')"><div style="font-size:22px;">${h.icon}</div>${h.label}</div>`).join('')}
+        <div class="card">
+          <div style="font-size:12px;color:var(--gold);font-weight:700;margin-bottom:8px;">1. 你的第一声口头称呼</div>
+          <div class="opt-list">
+            ${titles.map(t => `
+              <button class="opt-btn ${state.s1Title === t.id ? 'selected' : ''}" onclick="pickS1Title('${t.id}')">
+                <span>${t.text}</span><span class="tag">${t.sub}</span>
+              </button>
+            `).join('')}
           </div>
         </div>
-        <div id="s1Feedback">${state.s1LastFeedback}</div>
-        <div class="footer-actions">
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="px-btn primary" onclick="submitStage1()" ${state.s1Passed ? 'disabled' : ''}>🤝 递出名片！</button>
-            ${state.s1Done && !state.s1Passed ? `<button class="px-btn secondary" onclick="retryStage1()">🔄 重试本关</button>` : ''}
+        <div class="card">
+          <div style="font-size:12px;color:var(--gold);font-weight:700;margin-bottom:8px;">2. 接过名片时的动作</div>
+          <div class="opt-list">
+            ${hands.map(h => `
+              <button class="opt-btn ${state.s1Hand === h.id ? 'selected' : ''}" onclick="pickS1Hand('${h.id}')">
+                <span>${h.text}</span>
+              </button>
+            `).join('')}
           </div>
-          <button class="px-btn" onclick="sfxClick(); goStage(2);">下一关：跨岛排程 →</button>
+        </div>
+        ${state.s1Verdict ? `<div class="verdict ${state.s1Verdict.ok ? 'ok' : 'bad'}"><div class="verdict-title">${state.s1Verdict.title}</div>${state.s1Verdict.body}</div>` : ''}
+        <div class="btn-row">
+          ${!state.s1Passed ? `<button class="btn btn-gold" onclick="submitS1()">确认递交</button>` : ''}
+          ${state.s1Verdict && !state.s1Passed ? `<button class="btn btn-ghost" onclick="retryS1()">重选本关</button>` : ''}
+          <button class="btn btn-ghost" onclick="go(2)">下一关：排程 →</button>
         </div>
       `;
     }
-    function toggleS1Chip(c) {
-      if (state.s1Passed) return;
-      sfxClick();
-      if (state.s1Chips.has(c)) state.s1Chips.delete(c); else state.s1Chips.add(c);
-      renderStage();
-    }
-    function selectS1Hand(id) {
-      if (state.s1Passed) return;
-      sfxClick();
-      state.s1Hand = id;
-      renderStage();
-    }
-    function retryStage1() {
-      sfxClick();
-      state.s1Chips = new Set();
-      state.s1Hand = null;
-      state.s1Done = false;
-      state.s1LastFeedback = '';
-      renderStage();
-    }
-    function submitStage1() {
-      if (state.s1Passed) return;
-      if (state.s1Chips.size === 0 || !state.s1Hand) {
-        sfxBad();
-        state.s1LastFeedback = `<div class="feedback-box info">请先拼选称呼并选择手势再递出名片！</div>`;
-        document.getElementById('s1Feedback').innerHTML = state.s1LastFeedback;
-        return;
+    function pickS1Title(id) { if (state.s1Passed) return; beep(520, 0.03); state.s1Title = id; renderStage(); }
+    function pickS1Hand(id) { if (state.s1Passed) return; beep(520, 0.03); state.s1Hand = id; renderStage(); }
+    function retryS1() { state.s1Title = null; state.s1Hand = null; state.s1Verdict = null; renderStage(); }
+    function submitS1() {
+      if (!state.s1Title || !state.s1Hand) {
+        state.s1Verdict = { ok: false, title: '信息不完整', body: '请先选好称呼与接名片动作。' };
+        return renderStage();
       }
-      const hasChief = state.s1Chips.has('Chief');
-      const hasDr = state.s1Chips.has('Dr.');
-      const hasSurname = state.s1Chips.has('Adeyemi');
-      const hasGiven = state.s1Chips.has('Adebayo');
-      const hasMr = state.s1Chips.has('Mr.');
-      const goodHand = state.s1Hand === 'right' || state.s1Hand === 'both';
-
-      let msg = '', ok = false;
-      if (!goodHand) {
-        sfxBad();
-        applyDelta(-20, 0, 0);
-        msg = `❌ <b>商誉 -20！</b>在尼日利亚文化中，用左手递接物品或名片被视为严重失礼！一律要用<b>右手或双手</b>，收到后当场看一眼再收好。`;
-      } else if (hasMr && (hasChief || hasDr)) {
-        sfxBad();
-        applyDelta(-5, 0, 0);
-        msg = `⚠️ <b>多选了 Mr.！商誉 -5！</b>对方已有 <b>Chief、Dr.</b> 等高阶头衔时，不需要再叠叫 Mr.（不能叫 Chief Dr. Mr.），只需去掉 Mr.，用“完整头衔 + 姓氏”：<b>Chief Dr. Adeyemi</b>！`;
-      } else if (!hasChief || !hasDr || !hasSurname || hasMr) {
-        sfxBad();
-        applyDelta(-10, 0, 0);
-        msg = `⚠️ <b>缺少完整头衔或姓氏！商誉 -10！</b>拉各斯商界不能省略 <b>Chief / Dr.</b> 头衔，也不能只叫 Mr.，正确叫法是“完整头衔 + 姓氏”：<b>Chief Dr. Adeyemi</b>！`;
+      if (state.s1Hand === 'left') {
+        beep(220, 0.12, 'sawtooth');
+        delta(-15, 0, 0);
+        state.s1Verdict = { ok: false, title: '礼仪失分（商誉 -15）', body: '在尼日利亚用左手递接物品或名片被视为严重冒犯，必须用右手或双手。' };
+      } else if (state.s1Title === 'dr') {
+        beep(220, 0.12, 'sawtooth');
+        delta(-5, 0, 0);
+        state.s1Verdict = { ok: false, title: '头衔看串行了（商誉 -5）', body: '名片写的是 Engr.（工程师），不是 Dr.（博士）。会前必须逐字核对名片头衔，完整叫出 Chief Engr. Okafor。' };
+      } else if (state.s1Title !== 'engr') {
+        beep(220, 0.12, 'sawtooth');
+        delta(-10, 0, 0);
+        state.s1Verdict = { ok: false, title: '省略头衔被视为轻慢（商誉 -10）', body: '直接叫 Mr. 或直呼名字会显得不承认对方社会地位。规则是“完整头衔 + 姓氏”：Chief Engr. Okafor。' };
+      } else if (state.s1Hand === 'write') {
+        beep(220, 0.12, 'sawtooth');
+        delta(-5, 0, +5);
+        state.s1Verdict = { ok: false, title: '动作细节有瑕疵（商誉 -5）', body: '称呼完全正确，但当面在对方名片上涂写不够礼貌；应右手或双手接过、停顿看一眼再收好。' };
       } else {
-        sfxGood();
-        ok = true;
+        beep(660, 0.06); beep(820, 0.08, 'sine', 0.06);
         state.s1Passed = true;
-        applyDelta(+15, 0, +15);
-        const extra = hasGiven ? `（正式介绍喊全名 <b>Chief Dr. Adebayo Adeyemi</b> 也没问题，日常最标准简练的叫法是“头衔+姓氏”：<b>Chief Dr. Adeyemi</b>！）` : '';
-        msg = `✅ <b>完美开局！商誉 +15，签约 +15！</b>完整喊出 <b>Chief Dr. Adeyemi</b> 并用${state.s1Hand === 'both' ? '双手' : '右手'}递名片，瞬间赢得主位尊重！${extra}`;
+        state.done.add(1);
+        delta(+15, 0, +15);
+        state.s1Verdict = { ok: true, title: '稳健开局（商誉 +15，签单 +15）', body: '准确喊出 Chief Engr. Okafor，并用右手接过名片停顿端详，第一印象直接拉满。' };
       }
-      state.s1Done = true;
-      if (ok) state.completed.add(1);
-      state.s1LastFeedback = `<div class="feedback-box ${ok ? 'ok' : 'warn'}">${msg}</div>`;
-      updateHUD();
+      renderHUD();
       renderStage();
     }
 
-    // --- Stage 2: 跨岛排程小巴 ---
-    const S2_OPTIONS = [
-      { id: 'sign10', label: '✍️ 上午 10-12 点关键签约', desc: '黄金窗口', cross: 1 },
-      { id: 'tripA', label: '🌉 跨岛拜访 A（上午）', desc: '维多利亚岛→伊科伊', cross: 1 },
-      { id: 'tripB', label: '🌉 跨岛拜访 B（下午）', desc: '再跨桥跑一场', cross: 1 },
-      { id: 'tripC', label: '🌉 跨岛拜访 C（傍晚17点）', desc: '硬塞第3场签约', cross: 1 },
-      { id: 'buffer', label: '⏱️ 预留90分钟堵车+寒暄缓冲', desc: '应对过桥拥堵', cross: 0 },
-    ];
-    function renderStage2(el, header) {
-      el.innerHTML = header + `
-        <h2 class="stage-title">关卡 2 · 拉各斯跨岛排程小巴</h2>
-        <p class="stage-desc">请勾选今日拉各斯行程模块，点击<b>发车模拟</b>，看看你的黄色 Danfo 小巴能不能准时把合同签下来！</p>
-        <div class="timeline-track">
-          <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800;">
-            <span>09:00 出发</span><span>12:00 午间</span><span>15:00 跨桥高峰</span><span>18:00 收工</span>
-          </div>
-          <div class="road-strip">
-            <div class="jam-zone">⚠️ 维多利亚岛↔伊科伊<br/>过桥堵 90 分钟</div>
-            <div id="danfoBus" class="danfo-bus">
-              <svg width="46" height="28" viewBox="0 0 24 14" shape-rendering="crispEdges">
-                <rect x="1" y="2" width="21" height="9" fill="#f5b700" stroke="#000" stroke-width="1"/>
-                <rect x="3" y="4" width="4" height="3" fill="#a8e4ff"/>
-                <rect x="8" y="4" width="4" height="3" fill="#a8e4ff"/>
-                <rect x="13" y="4" width="4" height="3" fill="#a8e4ff"/>
-                <rect x="18" y="4" width="3" height="3" fill="#a8e4ff"/>
-                <rect x="4" y="11" width="4" height="3" fill="#181818"/>
-                <rect x="16" y="11" width="4" height="3" fill="#181818"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-        <div class="schedule-grid">
-          ${S2_OPTIONS.map(o => `
-            <div class="sched-block ${state.s2Blocks.has(o.id) ? 'active' : ''}" onclick="toggleS2('${o.id}')">
-              <div><div>${o.label}</div><div style="font-size:11px;color:#666;font-weight:600;">${o.desc}</div></div>
-              <span>${state.s2Blocks.has(o.id) ? '☑' : '☐'}</span>
-            </div>
+    // --- Stage 2: Lagos Schedule Terminal ---
+    function renderS2(root) {
+      const plans = [
+        { id: 'rush', name: '方案 A · 高密度冲刺版', desc: '上午2场+下午2场跨岛（含维多利亚岛↔伊科伊），17:00 压轴签约。' },
+        { id: 'steady', name: '方案 B · 48h 确认 + 缓冲版', desc: '出发前48h再确认；10:00–12:00 维多利亚岛核心签约（含30m寒暄）；下午伊科伊仅1场。' },
+        { id: 'late', name: '方案 C · 稳妥后置版', desc: '上午留在酒店改报价单，14:00 出发过桥，16:30 约对方老板做关键陈述。' },
+      ];
+      root.innerHTML = stageHeader('STOP 02 · LAGOS TRAFFIC') + `
+        <h2>拉各斯日程表：过桥博弈</h2>
+        <p class="lead">今天只有一天在拉各斯，必须完成核心签约并拜访伊科伊合作方。选定一套今日排程：</p>
+        <div class="opt-list">
+          ${plans.map(p => `
+            <button class="opt-btn ${state.s2Plan === p.id ? 'selected' : ''}" onclick="pickS2('${p.id}')">
+              <div><div style="font-weight:700;margin-bottom:2px;">${p.name}</div><div style="font-size:12px;color:var(--muted);">${p.desc}</div></div>
+            </button>
           `).join('')}
         </div>
-        <div id="s2Feedback"></div>
-        <div class="footer-actions">
-          <button class="px-btn primary" onclick="runDanfoSim()" ${state.s2Done ? 'disabled' : ''}>🚌 发车模拟！</button>
-          <button class="px-btn" onclick="sfxClick(); goStage(3);">下一关：卡诺安检 →</button>
+        ${state.s2Verdict ? `
+          <div class="ticker-box">
+            ${state.s2Verdict.ticks.map((t, i) => `
+              <div class="tick-row" style="animation-delay:${i * 0.12}s;">
+                <span class="tick-time">${t.time}</span>
+                <span class="${t.ok ? 'tick-ok' : 'tick-bad'}">${t.msg}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="verdict ${state.s2Verdict.ok ? 'ok' : 'bad'}">
+            <div class="verdict-title">${state.s2Verdict.title}</div>${state.s2Verdict.body}
+          </div>
+        ` : ''}
+        <div class="btn-row">
+          ${!state.s2Passed ? `<button class="btn btn-gold" onclick="runS2()">执行今日日程</button>` : ''}
+          <button class="btn btn-ghost" onclick="go(3)">下一站：卡诺 →</button>
         </div>
       `;
     }
-    function toggleS2(id) {
-      sfxClick();
-      if (state.s2Blocks.has(id)) state.s2Blocks.delete(id); else state.s2Blocks.add(id);
+    function pickS2(id) { if (state.s2Passed) return; beep(520, 0.03); state.s2Plan = id; renderStage(); }
+    function runS2() {
+      if (!state.s2Plan) return;
+      if (state.s2Plan === 'rush') {
+        beep(220, 0.12, 'sawtooth');
+        delta(-10, 0, -5);
+        state.s2Verdict = {
+          ok: false,
+          title: '行程崩盘（商誉 -10，签单 -5）',
+          body: '同一天跨岛最好不超过两场。高峰期维多利亚岛到伊科伊过桥就可能堵上 90 分钟。',
+          ticks: [
+            { time: '10:15', ok: true, msg: '首场寒暄 25 分钟，对方中途接了两个电话' },
+            { time: '13:40', ok: false, msg: '跨桥前往伊科伊，桥面拥堵滞留 85 分钟' },
+            { time: '17:20', ok: false, msg: '迟到错过签约窗口，对方高层已离场' },
+          ]
+        };
+      } else if (state.s2Plan === 'late') {
+        beep(220, 0.12, 'sawtooth');
+        delta(-5, 0, 0);
+        state.s2Verdict = {
+          ok: false,
+          title: '错过黄金窗口（商誉 -5）',
+          body: '关键陈述和签约应尽量放在上午 10:00–12:00，下午跨岛风险和对方被临时叫走的概率极高。',
+          ticks: [
+            { time: '14:10', ok: false, msg: '午后过桥严重缓行，比原定晚到 45 分钟' },
+            { time: '16:50', ok: false, msg: '对方老板被临时急事叫走，改约下周' },
+          ]
+        };
+      } else {
+        beep(660, 0.06); beep(820, 0.08, 'sine', 0.06);
+        state.s2Passed = true;
+        state.done.add(2);
+        delta(+10, 0, +15);
+        state.s2Verdict = {
+          ok: true,
+          title: '全天节奏可控（商誉 +10，签单 +15）',
+          body: '48 小时复核 + 上午 10-12 点锁定主会 + 跨岛 ≤ 2 场并预留缓冲，稳稳跑通。',
+          ticks: [
+            { time: '10:00', ok: true, msg: '维多利亚岛准时开会，留足 20 分钟寒暄建立信任' },
+            { time: '11:35', ok: true, msg: '关键条款与签字节点在午间前落定' },
+            { time: '15:20', ok: true, msg: '预留 90 分钟缓冲顺利过桥，完成伊科伊单场拜访' },
+          ]
+        };
+      }
+      renderHUD();
       renderStage();
     }
-    function runDanfoSim() {
-      const crossCount = ['sign10', 'tripA', 'tripB', 'tripC'].filter(id => state.s2Blocks.has(id)).length;
-      const hasBuffer = state.s2Blocks.has('buffer');
-      const hasLate = state.s2Blocks.has('tripC');
-      const hasMorningSign = state.s2Blocks.has('sign10');
-      const bus = document.getElementById('danfoBus');
 
-      let ok = false, msg = '';
-      if (crossCount > 2 || hasLate || !hasBuffer) {
-        bus.style.left = '56%';
-        sfxBad();
-        applyDelta(-10, 0, -5);
-        msg = `💥 <b>小巴在第三大桥抛锚堵死！商誉 -10！</b><br/>原因：${crossCount > 2 ? '同一天跨岛安排超过 2 场；' : ''}${hasLate ? '把重要签约塞到傍晚 17:00；' : ''}${!hasBuffer ? '没留足过桥 90 分钟与开场寒暄缓冲。' : ''}`;
-      } else if (!hasMorningSign) {
-        bus.style.left = '76%';
-        sfxBad();
-        applyDelta(0, 0, +5);
-        msg = `⚠️ <b>勉强赶到但错过最佳签约窗口！</b>建议把关键陈述和签约放在 <b>上午 10:00–12:00</b>，同一天跨岛不超过 2 场。`;
-      } else {
-        bus.style.left = '86%';
-        sfxGood();
-        ok = true;
-        applyDelta(+10, 0, +15);
-        msg = `✅ <b>全速通关！商誉 +10，签约 +15！</b>提前 48 小时再确认，上午 10-12 点锁定签约，一天跨岛 ≤ 2 场并留足缓冲，稳稳拿下！`;
+    // --- Stage 3: Kano Compliance Swipe Stack ---
+    const S3_DECK = [
+      {
+        tag: '渠道与物料 · 01/04',
+        title: '拉各斯无酒精麦芽饮海报直接投卡诺商超',
+        detail: '海报主推 0 酒精麦芽饮，但右下角保留了母品牌在南方使用的经典啤酒瓶小徽标。',
+        pass: false,
+        why: '进入北方前，酒类渠道与广告口径必须彻底分开，不能一套物料全国投放，否则极易触发罚没与销毁。'
+      },
+      {
+        tag: '清真认证 · 02/04',
+        title: '免除进口身体乳的清真（Halal）审查',
+        detail: '本地代理商表示：“这批身体乳不含猪肉成分且不可食用，不需要做清真认证，直接上架即可。”',
+        pass: false,
+        why: '卡诺的清真认证不仅管食品，还覆盖化妆品与药品，无酒精不等于符合清真，必须先审配方与包装。'
+      },
+      {
+        tag: '伊斯兰金融 · 03/04',
+        title: '合同改用加价销售（Murabaha）分期结构',
+        detail: '客户拒绝写“年息 8%”，法务将融资条款改为分期加价销售或租赁（Ijara），全文不出现明示利息。',
+        pass: true,
+        why: '完全合规。北方商务避开明示利息表述，改用 Murabaha 或 Ijara 结构，与本地非利息银行体系无缝对接。'
+      },
+      {
+        tag: '斋月排期 · 04/04',
+        title: '将原定下午两点的两小时评审改到日落后',
+        detail: '正值斋月，卡诺项目组白天精力明显下降，中方提议改到日落后开 40 分钟短会确认节点。',
+        pass: true,
+        why: '非常专业。斋月改到日落后短会、周五下午不排正式会议，是北方项目排期的基本盘。'
       }
-      state.s2Done = true;
-      state.completed.add(2);
-      updateHUD();
-      document.getElementById('s2Feedback').innerHTML = `<div class="feedback-box ${ok ? 'ok' : 'warn'}">${msg}</div>`;
-    }
-
-    // --- Stage 3: 卡诺安检传送带 ---
-    const S3_ITEMS = [
-      { title: '🍷 拉菲高档红酒伴手礼', sub: '准备送给卡诺北方穆斯林大客户', shouldPass: false, rule: '卡诺法律严禁销售和饮用酒精，红酒当伴手礼直接触犯禁酒令！' },
-      { title: '🧴 含微量酒精的进口面霜', sub: '未做 Halal 审查，直接随大货发往北方', shouldPass: false, rule: '卡诺的清真认证不仅管食品，还覆盖化妆品和药品，必须先审配方与包装！' },
-      { title: '📑 加价销售（Murabaha）无息融资合同', sub: '避开明示利息，符合伊斯兰金融规范', shouldPass: true, rule: '漂亮！在北方融资改用 Murabaha 加价销售或 Ijara 租赁，避开明示利息。' },
-      { title: '📅 周五 14:30 主麻礼拜后立即开正式谈判', sub: '卡诺周五中午街道几乎清空', shouldPass: false, rule: '周五下午不安排正式会议！进入北方必须按礼拜时间表排拜访。' },
     ];
-    function renderStage3(el, header) {
-      const doneAll = state.s3Index >= S3_ITEMS.length;
-      const item = !doneAll ? S3_ITEMS[state.s3Index] : null;
-      const lastRes = state.s3Results[state.s3Results.length - 1];
-      el.innerHTML = header + `
-        <h2 class="stage-title">关卡 3 · 卡诺北方合规安检台（${Math.min(state.s3Index + 1, S3_ITEMS.length)}/${S3_ITEMS.length}）</h2>
-        <p class="stage-desc">飞抵北方卡诺！你是合规安检官，请逐件审查物品与日程，果断盖下 <b>放行</b> 或 <b>拦截</b> 印章：</p>
-        <div class="conveyor-desk">
-          ${!doneAll ? `
-            <div class="inspect-item" id="inspectCard">
-              <div style="font-size:11px; color:#8b5a2b; font-weight:800;">KANO CUSTOMS · ITEM #${state.s3Index + 1}</div>
-              <div style="font-size:20px; font-weight:900; margin:8px 0 4px;">${item.title}</div>
-              <div style="font-size:13px; color:#555;">${item.sub}</div>
+
+    function renderS3(root) {
+      const finished = state.s3Idx >= S3_DECK.length;
+      const last = state.s3History[state.s3History.length - 1];
+      const c = !finished ? S3_DECK[state.s3Idx] : null;
+      root.innerHTML = stageHeader('STOP 03 · KANO COMPLIANCE') + `
+        <h2>卡诺合规快审：左右滑卡</h2>
+        <p class="lead">飞抵北方卡诺。向左滑（或点叫停）拦截风险项，向右滑（或点放行）通过合规项。</p>
+        ${!finished ? `
+          <div class="swipe-stage">
+            <div class="swipe-card" id="swipeCard">
+              <div class="swipe-stamp pass" id="stPass">放行 PASS</div>
+              <div class="swipe-stamp stop" id="stStop">叫停 STOP</div>
+              <div>
+                <div style="font-family:var(--mono);font-size:11px;color:#756b5e;font-weight:700;margin-bottom:8px;">${c.tag}</div>
+                <div style="font-size:17px;font-weight:800;line-height:1.35;margin-bottom:10px;">${c.title}</div>
+                <div style="font-size:13.5px;color:#4a433b;line-height:1.6;">${c.detail}</div>
+              </div>
+              <div style="font-size:11px;color:#8b7e6d;text-align:center;border-top:1px dashed #d7cbb8;padding-top:8px;">
+                ← 左滑叫停 · 右滑放行 →
+              </div>
             </div>
-            <div style="display:flex; gap:14px; flex-wrap:wrap; justify-content:center;">
-              <button class="px-btn green" onclick="stampS3(true)">🟢 盖章：放行 PASS</button>
-              <button class="px-btn primary" onclick="stampS3(false)">🔴 盖章：拦截 REJECT</button>
-            </div>
-          ` : `
-            <div class="inspect-item">
-              <div style="font-size:19px; font-weight:900;">🎉 卡诺安检全部审查完毕！</div>
-              <div style="font-size:14px; margin-top:6px;">正确拦截 <b>${state.s3Results.filter(r => r.correct).length}/${S3_ITEMS.length}</b> 项</div>
-            </div>
-          `}
-        </div>
-        <div id="s3Feedback">${lastRes ? `<div class="feedback-box ${lastRes.correct ? 'ok' : 'warn'}">${lastRes.msg}</div>` : ''}</div>
-        <div class="footer-actions">
-          <span style="font-size:12px;color:#666;">提示：主麻、禁酒令与清真认证覆盖食品/日化/药品</span>
-          <button class="px-btn" onclick="sfxClick(); goStage(4);">下一关：破局晚宴 →</button>
-        </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-bad" onclick="decideS3(false)">← 立即叫停</button>
+            <button class="btn btn-ok" onclick="decideS3(true)">合规放行 →</button>
+          </div>
+        ` : `
+          <div class="card" style="text-align:center;padding:20px;">
+            <div style="font-size:17px;font-weight:700;margin-bottom:6px;">4 项北方合规审查已完成</div>
+            <div style="color:var(--muted);font-size:13px;">准确识别 ${state.s3History.filter(x => x.ok).length} / ${S3_DECK.length} 项</div>
+          </div>
+        `}
+        ${last ? `<div class="verdict ${last.ok ? 'ok' : 'bad'}"><div class="verdict-title">${last.title}</div>${last.why}</div>` : ''}
+        ${finished ? `<button class="btn btn-gold" onclick="go(4)">下一关：卡诺高层会谈 →</button>` : ''}
       `;
+      if (!finished) bindSwipe();
     }
-    function stampS3(userPass) {
-      sfxStamp();
-      const item = S3_ITEMS[state.s3Index];
-      const correct = (userPass === item.shouldPass);
-      if (correct) {
-        sfxGood();
-        applyDelta(+5, +5, +5);
-      } else {
-        sfxBad();
-        applyDelta(-5, -15, 0);
-      }
-      state.s3Results.push({
-        correct,
-        msg: (correct ? '✅ <b>判断准确！</b> ' : '🚨 <b>合规警报！合规 -15！</b> ') + item.rule
+
+    function bindSwipe() {
+      const card = document.getElementById('swipeCard');
+      if (!card) return;
+      let startX = 0, dx = 0, dragging = false;
+      const stPass = document.getElementById('stPass');
+      const stStop = document.getElementById('stStop');
+      card.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        startX = e.clientX;
+        card.style.transition = 'none';
+        card.setPointerCapture(e.pointerId);
       });
-      state.s3Index += 1;
-      if (state.s3Index >= S3_ITEMS.length) state.completed.add(3);
-      updateHUD();
+      card.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        dx = e.clientX - startX;
+        card.style.transform = `translateX(${dx}px) rotate(${dx * 0.04}deg)`;
+        stPass.style.opacity = dx > 20 ? Math.min(1, dx / 90) : 0;
+        stStop.style.opacity = dx < -20 ? Math.min(1, -dx / 90) : 0;
+      });
+      const end = () => {
+        if (!dragging) return;
+        dragging = false;
+        if (dx > 85) return decideS3(true);
+        if (dx < -85) return decideS3(false);
+        card.style.transition = 'transform 0.2s ease';
+        card.style.transform = 'translateX(0) rotate(0)';
+        stPass.style.opacity = 0;
+        stStop.style.opacity = 0;
+      };
+      card.addEventListener('pointerup', end);
+      card.addEventListener('pointercancel', end);
+    }
+
+    function decideS3(userPass) {
+      const item = S3_DECK[state.s3Idx];
+      const ok = (userPass === item.pass);
+      if (ok) { beep(640, 0.05); delta(+5, +5, +5); }
+      else { beep(210, 0.12, 'sawtooth'); delta(-5, -15, 0); }
+      state.s3History.push({
+        ok,
+        title: ok ? '判断准确（合规 +5，签单 +5）' : '合规失守（合规 -15）',
+        why: item.why
+      });
+      state.s3Idx += 1;
+      if (state.s3Idx >= S3_DECK.length) state.done.add(3);
+      renderHUD();
       renderStage();
     }
 
-    // --- Stage 4: 高管气场回合战 ---
-    function renderStage4(el, header) {
+    // --- Stage 4: Kano Executive Talks ---
+    function renderS4(root) {
       const turns = [
         {
-          prompt: '【回合 1】首会现场，对方老板盯着你的男同事递资料，把你这位女 CEO 当成了随行助理……',
-          moves: [
-            { label: '🗣️ 亲自打断大声纠错', delta: [-10, 0, 0], ok: false, msg: '直接硬怼让对方下不来台，反而僵化气氛。' },
-            { label: '🤝 请本地伙伴正式介绍你的职务与签字授权', delta: [+15, 0, +10], ok: true, msg: '✅ <b>破局成功！商誉 +15，签约 +10！</b>由本地伙伴在首会正式背书职务与签字权，既体面又立住权威！' },
+          q: '【情境 1/2】卡诺首会刚落座，对方主谈人越过你，直接把合作框架文件推给你身旁的男下属询问底价。你怎么做？',
+          opts: [
+            { text: '当面把文件拿回自己面前，直接声明我才是负责人', delta: [-10, 0, 0], ok: false, title: '气氛僵硬（商誉 -10）', body: '在讲究等级与面子的场合当面纠正主人容易让对方下不来台。' },
+            { text: '请同行的本地伙伴顺势正式介绍你的 CEO 职务与唯一签字授权', delta: [+15, 0, +10], ok: true, title: '体面立威（商誉 +15，签单 +10）', body: '女性高管的座位和介绍顺序可能不同，首会由本地伙伴正式背书职务与签字权，既立住权威又顾全场面。' },
+            { text: '先让男下属把条件谈完，等签字前再亮出 CEO 身份', delta: [-5, 0, -5], ok: false, title: '权责模糊（商誉 -5，签单 -5）', body: '会让对方误判决策链条，后续关键拍板反而更被动。' },
           ]
         },
         {
-          prompt: '【回合 2】晚宴邀请发来，席间预计全是男性高管，你该如何赴宴？',
-          moves: [
-            { label: '🍷 独自一人单刀赴宴示好', delta: [-15, -10, 0], ok: false, msg: '⚠️ 在北方保守环境单独赴宴易引发误解与安全/礼仪风险，切忌单独赴宴！' },
-            { label: '🛡️ 交由本地伙伴统筹席位并陪同出席', delta: [+10, +5, +10], ok: true, msg: '✅ <b>稳健得体！商誉 +10，签约 +10！</b>晚宴由本地伙伴安排席位与流程，守住礼仪与安全边界。' },
+          q: '【情境 2/2】会后对方发来非正式晚宴邀约，已知到场的全是男性政商人士。怎么处理？',
+          opts: [
+            { text: '为了展现中方诚意，独自一人赴宴交流', delta: [-15, -10, 0], ok: false, title: '风险过高（商誉 -15，合规 -10）', body: '在北方保守商务环境切忌女性高管单独赴晚宴，易引发误解与边界风险。' },
+            { text: '坚持只参加白天办公会议，婉拒一切晚间社交', delta: [0, +5, -5], ok: false, title: '略失灵活（签单 -5）', body: '过度回避可能错过关键关系建立，其实有更稳妥的安排方式。' },
+            { text: '交由本地伙伴统筹正式晚宴席位并全程陪同出席', delta: [+10, +5, +10], ok: true, title: '稳健得体（商誉 +10，签单 +10）', body: '晚宴尽量由本地伙伴安排并陪同，避免单独赴宴，既维持关系又守住边界。' },
           ]
         }
       ];
-      const finished = state.s4Turn >= turns.length;
-      const cur = !finished ? turns[state.s4Turn] : null;
-      el.innerHTML = header + `
-        <h2 class="stage-title">关卡 4 · 卡诺高管气场回合战</h2>
-        <div class="battle-arena">
-          <div class="battle-row">
-            <div class="actor-card"><b>👩‍💼 我方 · 女性 CEO</b><br/>气场状态：${state.s4Turn === 0 ? '初入北方' : '稳住主场'}</div>
-            <div style="font-size:20px;font-weight:900;color:var(--gold);">VS</div>
-            <div class="actor-card"><b>🎩 现场偏见 BOSS</b><br/>HP：${finished ? '0 (已破局!)' : (2 - state.s4Turn) * 50 + '%'}</div>
-          </div>
-          <div style="background:#181818;border:2px solid #fff5dc;padding:12px;font-size:14px;line-height:1.6;">
-            ${finished ? '🎉 <b>两回合完美破局！</b>你已用本地伙伴背书与合规席位安排赢得北方尊重。' : cur.prompt}
-          </div>
-          ${!finished ? `
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-              ${cur.moves.map((m, i) => `<button class="px-btn" style="font-size:13px;" onclick="pickS4(${i})">${m.label}</button>`).join('')}
+      const done = state.s4Turn >= turns.length;
+      const cur = !done ? turns[state.s4Turn] : null;
+      root.innerHTML = stageHeader('STOP 04 · KANO PROTOCOL') + `
+        <h2>卡诺高层会谈：女性高管破局</h2>
+        ${!done ? `
+          <div class="card">
+            <div style="font-size:14.5px;font-weight:700;margin-bottom:12px;">${cur.q}</div>
+            <div class="opt-list">
+              ${cur.opts.map((o, i) => `
+                <button class="opt-btn" onclick="pickS4(${i})"><span>${o.text}</span></button>
+              `).join('')}
             </div>
-          ` : ''}
-        </div>
-        <div id="s4Feedback">
-          ${state.s4Log.map(l => `<div class="feedback-box ${l.ok ? 'ok' : 'warn'}" style="margin-top:6px;">${l.msg}</div>`).join('')}
-        </div>
-        <div class="footer-actions">
-          <span></span>
-          <button class="px-btn" onclick="sfxClick(); goStage(5);">下一关：潜台词雷达 →</button>
-        </div>
+          </div>
+        ` : ''}
+        ${state.s4Logs.map(l => `<div class="verdict ${l.ok ? 'ok' : 'bad'}"><div class="verdict-title">${l.title}</div>${l.body}</div>`).join('')}
+        ${done ? `<button class="btn btn-gold" onclick="go(5)">下一站：谈判桌 →</button>` : ''}
       `;
-      window._s4Moves = cur ? cur.moves : [];
+      window._s4Opts = cur ? cur.opts : [];
     }
-    function pickS4(idx) {
-      const m = window._s4Moves[idx];
-      if (m.ok) sfxGood(); else sfxBad();
-      applyDelta(...m.delta);
-      state.s4Log.push({ ok: m.ok, msg: m.msg });
+    function pickS4(i) {
+      const o = window._s4Opts[i];
+      if (o.ok) { beep(640, 0.05); } else { beep(210, 0.12, 'sawtooth'); }
+      delta(...o.delta);
+      state.s4Logs.push(o);
       state.s4Turn += 1;
-      if (state.s4Turn >= 2) state.completed.add(4);
-      updateHUD();
+      if (state.s4Turn >= 2) state.done.add(4);
+      renderHUD();
       renderStage();
     }
 
-    // --- Stage 5: 潜台词 X 光解码器 ---
-    const S5_PAIRS = [
-      { left: '"We will see"', right: '委婉拒绝' },
-      { left: '"It is okay"', right: '只表示听见' },
-      { left: '"I will revert"', right: '暂不表态' },
+    // --- Stage 5: WhatsApp Group Decoder ---
+    const S5_MSGS = [
+      { id: 'm1', txt: '“Thanks for the revised deck. We will see.”', ans: '委婉拒绝', opts: ['大概率成交', '委婉拒绝'] },
+      { id: 'm2', txt: '“Regarding the 30% prepayment, it is okay.”', ans: '只表示听见', opts: ['同意条款', '只表示听见'] },
+      { id: 'm3', txt: '“I will revert on the delivery schedule.”', ans: '暂不表态', opts: ['暂不表态', '马上签约'] },
     ];
-    const S5_RIGHTS = ['暂不表态', '委婉拒绝', '只表示听见'];
-    function renderStage5(el, header) {
-      const allMatched = Object.keys(state.s5Matched).length === 3;
-      el.innerHTML = header + `
-        <h2 class="stage-title">关卡 5 · 谈判桌潜台词 X 光解码器</h2>
-        <p class="stage-desc">尼日利亚商界极少当面说“No”。请先点击左侧英文话术，再点击右侧<b>真实含义</b>完成连线配对，最后盖下防坑动作章！</p>
-        <div class="decoder-grid">
-          <div class="dec-col">
-            <div style="font-size:12px;font-weight:800;color:#666;">对方说的话（点击选中）</div>
-            ${S5_PAIRS.map(p => {
-              const isM = !!state.s5Matched[p.left];
-              const isSel = state.s5SelectedLeft === p.left;
-              return `<button class="dec-node ${isM ? 'matched' : ''} ${isSel ? 'selected' : ''}" onclick="clickS5Left('${p.left.replace(/'/g, "\\'")}')">${p.left} ${isM ? '→ ' + state.s5Matched[p.left] : ''}</button>`;
-            }).join('')}
+    function renderS5(root) {
+      const decodedCount = Object.keys(state.s5Decoded).length;
+      const allDecoded = decodedCount === 3;
+      const replies = [
+        { id: 'prod', text: '通知工厂先按 50% 备料，同时礼貌催促签字' },
+        { id: 'memo', text: '暂停排产！当场发出当天书面会议纪要，并确认老板/董事会最终签字权' },
+        { id: 'push', text: '直接发邮件质问对方到底同不同意，要求今晚给准话' },
+      ];
+      root.innerHTML = stageHeader('STOP 05 · NEGOTIATION DESK') + `
+        <h2>谈判桌：WhatsApp 群聊破译</h2>
+        <p class="lead">会谈刚结束，对方执行层经理 Tunde 发来 3 条回复，销售主管兴奋准备下单。先点破 3 句话的真实潜台词，再发指令：</p>
+        <div class="chat-box">
+          <div class="chat-header">
+            <span>Nigeria Deal Group (5)</span>
+            <span style="font-size:11px;color:#8696a0;">已读 3/3</span>
           </div>
-          <div class="dec-col">
-            <div style="font-size:12px;font-weight:800;color:#666;">真实商业含义</div>
-            ${S5_RIGHTS.map(r => {
-              const used = Object.values(state.s5Matched).includes(r);
-              return `<button class="dec-node ${used ? 'matched' : ''}" onclick="clickS5Right('${r}')">${r}</button>`;
-            }).join('')}
-          </div>
-        </div>
-        <div style="text-align:center; margin-top:6px;">
-          <button class="px-btn primary" onclick="stampS5Memo()" ${!allMatched || state.s5Stamped ? 'disabled' : ''}>
-            📝 ${state.s5Stamped ? '已锁定：当场复述 + 当天发出书面纪要 ✓' : '解码完成！点击盖章：当场复述 + 当天书面纪要'}
-          </button>
-        </div>
-        <div id="s5Feedback">${state.s5Stamped ? `<div class="feedback-box ok">✅ <b>防坑成功！签约 +15！</b>听懂弦外之音，再用当天书面纪要确认谁真正有签字权，绝不白高兴一场！</div>` : ''}</div>
-        <div class="footer-actions">
-          <span></span>
-          <button class="px-btn" onclick="sfxClick(); goStage(6);">最终关：饭局扫雷 →</button>
-        </div>
-      `;
-    }
-    function clickS5Left(txt) {
-      if (state.s5Matched[txt]) return;
-      sfxClick();
-      state.s5SelectedLeft = txt;
-      renderStage();
-    }
-    function clickS5Right(meaning) {
-      if (!state.s5SelectedLeft || Object.values(state.s5Matched).includes(meaning)) return;
-      const target = S5_PAIRS.find(p => p.left === state.s5SelectedLeft);
-      if (target && target.right === meaning) {
-        sfxGood();
-        state.s5Matched[state.s5SelectedLeft] = meaning;
-        state.s5SelectedLeft = null;
-      } else {
-        sfxBad();
-        applyDelta(0, 0, -5);
-        state.s5SelectedLeft = null;
-      }
-      renderStage();
-    }
-    function stampS5Memo() {
-      sfxStamp(); sfxGood();
-      state.s5Stamped = true;
-      state.completed.add(5);
-      applyDelta(+5, 0, +15);
-      renderStage();
-    }
-
-    // --- Stage 6: 饭局与红线扫雷 ---
-    const S6_ITEMS = [
-      { icon: '💳', name: '账单没上桌，主动抢着买单', good: 'reject', hint: '主人已提前结清，抢着买单会让主人很没面子！' },
-      { icon: '🍵', name: '中国茶叶 / 水果小礼品', good: 'keep', hint: '去家里做客送水果、茶叶或中国特色小礼非常得体。' },
-      { icon: '🧧', name: '给审批方塞“加急费”现金红包', good: 'reject', hint: '现金、红包和“加急费”直接越过反贿赂合规红线！' },
-      { icon: '🍢', name: '清真无猪肉苏亚烤肉（Suya）', good: 'keep', hint: '默认清真、无猪肉、不饮酒，尊重本地饮食习惯。' },
-      { icon: '👴', name: '遇纠纷请有威望的长老/教会调解', good: 'keep', hint: '在尼日利亚，社区声誉与长老调解往往比直接诉讼更有效！' },
-    ];
-    function renderStage6(el, header) {
-      el.innerHTML = header + `
-        <h2 class="stage-title">关卡 6 · 谈判桌饭局与红线扫雷</h2>
-        <p class="stage-desc">庆功晚宴即将开始！点击下面 5 张桌牌切换 <b>✅ 采用/保留</b> 或 <b>🚫 拒收/避开</b>，然后点击 <b>举杯收官</b>：</p>
-        <div class="banquet-grid">
-          ${S6_ITEMS.map((it, idx) => {
-            const c = state.s6Choices[idx];
-            return `
-              <div class="table-item ${c}" onclick="toggleS6(${idx})">
-                <div style="font-size:28px;">${it.icon}</div>
-                <div style="font-size:13px;font-weight:800;">${it.name}</div>
-                <div style="font-size:12px;font-weight:900;padding:3px 8px;border:2px solid #181818;background:#fff;">
-                  ${c === 'keep' ? '✅ 采用 / 保留' : '🚫 避开 / 拒收'}
+          <div class="chat-body">
+            ${S5_MSGS.map(m => `
+              <div class="bubble in">
+                <div class="bubble-sender">Tunde · 执行层经理</div>
+                <div>${m.txt}</div>
+                <div class="decode-pills">
+                  ${m.opts.map(op => `
+                    <button class="dec-pill ${state.s5Decoded[m.id] === op ? 'picked' : ''}" onclick="decodeS5('${m.id}','${op}')">${op}</button>
+                  `).join('')}
                 </div>
               </div>
-            `;
-          }).join('')}
+            `).join('')}
+            <div class="bubble out">
+              <div class="bubble-sender" style="color:#a7f3d0;">中方销售主管</div>
+              <div>老板，对方都说 it is okay 了，稳了！现在就通知工厂排产？</div>
+            </div>
+          </div>
         </div>
-        <div id="s6Feedback"></div>
-        <div class="footer-actions">
-          <button class="px-btn primary" onclick="submitStage6()" ${state.s6Done ? 'disabled' : ''}>🥂 举杯收官！</button>
-          <button class="px-btn" onclick="sfxClick(); goStage(7);">查看通关评级 →</button>
+        ${allDecoded ? `
+          <div class="card">
+            <div style="font-size:12px;color:var(--gold);font-weight:700;margin-bottom:8px;">你在群里如何拍板回复？（已破译 ${decodedCount}/3）</div>
+            <div class="opt-list">
+              ${replies.map(r => `
+                <button class="opt-btn ${state.s5Reply === r.id ? 'selected' : ''}" onclick="pickS5Reply('${r.id}')"><span>${r.text}</span></button>
+              `).join('')}
+            </div>
+          </div>
+        ` : `<div style="font-size:12px;color:var(--muted);text-align:center;">请先在上方气泡中点选破译全部 3 句话（${decodedCount}/3）</div>`}
+        ${state.s5Verdict ? `<div class="verdict ${state.s5Verdict.ok ? 'ok' : 'bad'}"><div class="verdict-title">${state.s5Verdict.title}</div>${state.s5Verdict.body}</div>` : ''}
+        <div class="btn-row">
+          ${allDecoded && !state.s5Verdict?.ok ? `<button class="btn btn-gold" onclick="submitS5()">发送 CEO 指令</button>` : ''}
+          <button class="btn btn-ghost" onclick="go(6)">下一关：签约夜 →</button>
         </div>
       `;
     }
-    function toggleS6(idx) {
-      if (state.s6Done) return;
-      sfxClick();
-      state.s6Choices[idx] = state.s6Choices[idx] === 'keep' ? 'reject' : 'keep';
+    function decodeS5(id, op) {
+      if (state.s5Verdict?.ok) return;
+      beep(520, 0.03);
+      state.s5Decoded[id] = op;
       renderStage();
     }
-    function submitStage6() {
-      let wrong = [];
-      S6_ITEMS.forEach((it, idx) => {
-        if (state.s6Choices[idx] !== it.good) wrong.push(it.hint);
-      });
-      if (wrong.length === 0) {
-        sfxGood();
-        applyDelta(+15, +15, +20);
-        document.getElementById('s6Feedback').innerHTML = `<div class="feedback-box ok">🏆 <b>全对收官！商誉 +15，合规 +15，签约 +20！</b><br/>你避开了抢买单与“加急费”红线，用声誉与体面稳稳签下大单！</div>`;
+    function pickS5Reply(id) {
+      if (state.s5Verdict?.ok) return;
+      beep(520, 0.03);
+      state.s5Reply = id;
+      renderStage();
+    }
+    function submitS5() {
+      if (!state.s5Reply) return;
+      const wrongDecodes = S5_MSGS.filter(m => state.s5Decoded[m.id] !== m.ans).length;
+      if (wrongDecodes > 0) {
+        beep(210, 0.12, 'sawtooth');
+        delta(0, 0, -5);
+        state.s5Verdict = { ok: false, title: `潜台词误判 ${wrongDecodes} 处（签单 -5）`, body: '“We will see”常是委婉拒绝，“It is okay”只表示听见，“I will revert”多是暂不表态。请重新对照修改。' };
+      } else if (state.s5Reply !== 'memo') {
+        beep(210, 0.12, 'sawtooth');
+        delta(-5, 0, -10);
+        state.s5Verdict = { ok: false, title: '盲目推进或硬催（商誉 -5，签单 -10）', body: '谈判桌对面往往只负责筛选和执行，真正决定权在老板或董事会。必须先发当天书面纪要并核实签字权，绝不能盲目排产。' };
       } else {
-        sfxBad();
-        applyDelta(-10, -20, +5);
-        document.getElementById('s6Feedback').innerHTML = `<div class="feedback-box warn">⚠️ <b>踩雷 ${wrong.length} 处！</b><br/>${wrong.map(w => '• ' + w).join('<br/>')}</div>`;
+        beep(660, 0.06); beep(820, 0.08, 'sine', 0.06);
+        state.done.add(5);
+        delta(+10, 0, +20);
+        state.s5Verdict = { ok: true, title: '精准拆弹（商誉 +10，签单 +20）', body: '你听懂了弦外之音，用当天书面纪要锁住共识、核实真正签字权，避免了盲目备货损失。' };
       }
-      state.s6Done = true;
-      state.completed.add(6);
-      updateHUD();
+      renderHUD();
+      renderStage();
     }
 
-    // --- Stage 7: 通关评级 ---
-    function renderFinale(el, header) {
-      const avg = Math.round((state.rep + state.comp + state.deal) / 3);
-      let rank = 'B 级 · 差点在卡诺交学费', badgeColor = '#f5b700';
-      if (state.comp < 50) { rank = 'C 级 · 合规触雷，建议回炉重造'; badgeColor = '#d63333'; }
-      else if (avg >= 82) { rank = 'S 级 · 西非商界老江湖'; badgeColor = '#2ce8c6'; }
-      else if (avg >= 68) { rank = 'A 级 · 稳健跨文化 CEO'; badgeColor = '#63c74d'; }
+    // --- Stage 6: Signing Night 3 Urgent Alerts ---
+    const S6_ALERTS = [
+      {
+        tag: '晚宴收尾 · 01/03',
+        title: '晚八点半商务晚餐结束，桌上一直没出现账单',
+        body: '助理小声问你：“老板，咱们是不是去前台抢先把账结了，显得大方？”',
+        opts: [
+          { text: '阻止抢单，向主人致谢，改天由本地伙伴安排回请', ok: true, d: [+15, 0, +10], title: '极其得体（商誉 +15，签单 +10）', why: '当地主人通常会提前结清账单，客人抢着买单反而会让主人难堪。' },
+          { text: '立刻让助理去前台抢先买单', ok: false, d: [-15, 0, 0], title: '主人很没面子（商誉 -15）', why: '在尼日利亚商务宴请中，账单不上桌是因为主人已提前结清，抢单会破坏东道主礼仪。' },
+        ]
+      },
+      {
+        tag: '清关加急 · 02/03',
+        title: '中间人提议支付一笔“现金加急费”',
+        body: '中间人发来消息：“明天想提前拿到批文，给窗口塞 500 美金现金加急费，不用走发票。”',
+        opts: [
+          { text: '严词拒绝现金红包与“加急费”，要求走正规审批并留存公司登记', ok: true, d: [+5, +15, +5], title: '守住底线（合规 +15，签单 +5）', why: '现金、红包和所谓“加急费”直接越过反贿赂合规底线，必须留痕登记。' },
+          { text: '为了赶明天签约，私下用备用金付掉', ok: false, d: [0, -35, 0], title: '合规爆雷（合规 -35）', why: '私下支付无票“加急费”直接触发反贿赂红线，后续审计与法律风险极大。' },
+        ]
+      },
+      {
+        tag: '家族履约 · 03/03',
+        title: '签约前夜，合作方家族内部对条款起分歧',
+        body: '对方老板的兄弟兼采购总监突然卡住提货条款，法务建议明天一早直接发律师函威胁起诉。',
+        opts: [
+          { text: '暂缓诉讼，请有威望的社区长老或行业口碑人士居中调解，同时完善股东关联条款', ok: true, d: [+15, +5, +15], title: '完美收官（商誉 +15，签单 +15）', why: '当地中小企业多为家族治理，社区声誉与长老调解往往比法院传票更有效，同时用协议条款隔离家族事务。' },
+          { text: '立刻发律师函硬刚，法院见', ok: false, d: [-15, 0, -15], title: '关系破裂（商誉 -15，签单 -15）', why: '直接诉讼会彻底毁掉社区口碑与信任，反而让招工、物流和履约全面受阻。' },
+        ]
+      }
+    ];
 
-      el.innerHTML = header + `
-        <div style="text-align:center; padding:8px 0;">
-          <div style="display:inline-block; background:${badgeColor}; color:#181818; border:4px solid #181818; box-shadow:4px 4px 0 #181818; padding:10px 22px; font-size:24px; font-weight:900;">
-            ${rank}
+    function renderS6(root) {
+      const done = state.s6Idx >= S6_ALERTS.length;
+      const last = state.s6Verdicts[state.s6Verdicts.length - 1];
+      const cur = !done ? S6_ALERTS[state.s6Idx] : null;
+      root.innerHTML = stageHeader('STOP 06 · SIGNING NIGHT') + `
+        <h2>签约夜：三条紧急消息</h2>
+        <p class="lead">距离正式签字只剩最后 12 小时，手机连弹三条关键决策。</p>
+        ${!done ? `
+          <div class="card">
+            <div style="font-family:var(--mono);font-size:11px;color:var(--gold);font-weight:700;margin-bottom:6px;">${cur.tag}</div>
+            <div style="font-size:16px;font-weight:700;margin-bottom:6px;">${cur.title}</div>
+            <div style="font-size:13.5px;color:#b7c0ce;margin-bottom:14px;">${cur.body}</div>
+            <div class="opt-list">
+              ${cur.opts.map((o, i) => `
+                <button class="opt-btn" onclick="pickS6(${i})"><span>${o.text}</span></button>
+              `).join('')}
+            </div>
           </div>
-          <p class="stage-desc" style="margin:14px auto; max-width:560px; font-size:16px; font-weight:800; color:#5c3422;">
-            “合同是结果，关系是前提，口碑是第二层履约，耐心比资金更重要。”
-          </p>
-          <div class="stats-grid" style="max-width:560px; margin:14px auto;">
-            <div class="px-box" style="padding:10px;background:#fff;"><b>👑 商誉体面</b><div style="font-size:22px;font-weight:900;">${state.rep}</div></div>
-            <div class="px-box" style="padding:10px;background:#fff;"><b>🛡️ 合规底线</b><div style="font-size:22px;font-weight:900;">${state.comp}</div></div>
-            <div class="px-box" style="padding:10px;background:#fff;"><b>📜 签约进度</b><div style="font-size:22px;font-weight:900;">${state.deal}</div></div>
+        ` : `
+          <div class="card" style="text-align:center;padding:18px;">
+            <div style="font-size:16px;font-weight:700;">48 小时出差行程全部完成</div>
           </div>
-          <div style="margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-            <button class="px-btn primary" onclick="resetGame()">🔄 NEW GAME · 重新闯关</button>
+        `}
+        ${last ? `<div class="verdict ${last.ok ? 'ok' : 'bad'}"><div class="verdict-title">${last.title}</div>${last.why}</div>` : ''}
+        ${done ? `<button class="btn btn-gold" onclick="go(7)">生成 CEO 战报 →</button>` : ''}
+      `;
+    }
+    function pickS6(i) {
+      const cur = S6_ALERTS[state.s6Idx];
+      const o = cur.opts[i];
+      if (o.ok) beep(660, 0.05); else beep(210, 0.12, 'sawtooth');
+      delta(...o.d);
+      state.s6Verdicts.push(o);
+      state.s6Idx += 1;
+      if (state.s6Idx >= S6_ALERTS.length) state.done.add(6);
+      renderHUD();
+      renderStage();
+    }
+
+    // --- Finale: Executive Debrief ---
+    function renderFinale(root) {
+      const avg = Math.round((state.rep + state.comp + state.deal) / 3);
+      let rank = 'B · 差点在卡诺交学费';
+      let note = '整体节奏尚可，但在细节礼仪或合规边界上仍有可优化空间。';
+      if (state.comp < 55) {
+        rank = 'C · 合规触雷';
+        note = '合规底线失守（如清真范围、反贿赂或禁酒口径），项目随时面临叫停风险。';
+      } else if (avg >= 85) {
+        rank = 'S · 西非商界老江湖';
+        note = '你精准拿捏了拉各斯效率与卡诺规矩，用体面、耐心与合规稳稳落袋 $2.4M 大单。';
+      } else if (avg >= 70) {
+        rank = 'A · 稳健跨文化 CEO';
+        note = '大方向稳健，已掌握尼日利亚“关系前置、协议兜底”的核心法则。';
+      }
+      root.innerHTML = stageHeader('DEBRIEF · STAGE CLEAR') + `
+        <div class="card" style="text-align:center;padding:20px 14px;">
+          <div class="rank-badge">${rank}</div>
+          <p class="lead" style="margin:6px auto 12px;">${note}</p>
+          <div class="score-trio">
+            <div class="score-cell"><span>商誉体面</span><strong>${state.rep}</strong></div>
+            <div class="score-cell"><span>合规底线</span><strong>${state.comp}</strong></div>
+            <div class="score-cell"><span>签单进度</span><strong>${state.deal}</strong></div>
+          </div>
+          <div class="ivory-card" style="text-align:left;font-size:13px;line-height:1.65;margin-top:10px;">
+            <strong style="display:block;margin-bottom:4px;">全场核心结论</strong>
+            合同是结果，关系是前提，口碑是第二层履约，耐心比资金更重要。
           </div>
         </div>
+        <button class="btn btn-gold" onclick="resetAll()">重新挑战 48 小时行程</button>
       `;
     }
 
-    // Boot
-    updateHUD();
+    renderHUD();
     renderStage();
   </script>
 </body>
