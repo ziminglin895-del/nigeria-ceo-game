@@ -650,7 +650,38 @@
       color: #9d917d;
       transform: none;
     }
-  </style>
+  
+    /* === FX v2 (2026-11-26) === */
+    #fxOverlay{position:fixed;inset:0;z-index:999;display:none;align-items:center;justify-content:center;background:linear-gradient(180deg,#bfe3ff 0%,#eaf6ff 55%,#fff3d6 100%);overflow:hidden}
+    #fxOverlay.on{display:flex}
+    .fx-plane{position:absolute;top:34%;left:-25%;font-size:96px;animation:fxFly 2.8s ease-in-out forwards;filter:drop-shadow(0 10px 0 rgba(0,0,0,.12))}
+    @keyframes fxFly{0%{left:-25%;transform:translateY(30px) rotate(4deg)}55%{transform:translateY(-26px) rotate(-2deg)}100%{left:105%;transform:translateY(10px) rotate(2deg)}}
+    .fx-cloud{position:absolute;font-size:44px;opacity:.85;animation:fxDrift 3s linear forwards}
+    @keyframes fxDrift{from{transform:translateX(30px)}to{transform:translateX(-140px)}}
+    .fx-route{position:absolute;top:56%;left:8%;right:8%;display:flex;align-items:center;gap:6px;font-family:var(--mono);font-weight:900}
+    .fx-route .dot{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--ink);flex:none}
+    .fx-route .dot.lit{background:var(--yellow,#ffd23f)}
+    .fx-route .line{flex:1;border-top:3px dashed var(--ink);opacity:.6}
+    .fx-loadwrap{position:absolute;left:10%;right:10%;bottom:16%;text-align:center}
+    .fx-loadtxt{font-weight:900;font-size:16px;margin-bottom:8px}
+    .fx-loadbar{height:18px;border:3px solid var(--ink);background:#fff;overflow:hidden}
+    .fx-loadbar>i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,#ffb703 0 14px,#ffd23f 14px 28px);animation:fxLoad 2.8s linear forwards}
+    @keyframes fxLoad{to{width:100%}}
+    #titleCard{position:fixed;top:64px;left:50%;transform:translateX(-50%) translateY(-8px);z-index:998;background:var(--ink);color:#fff;font-weight:900;font-size:15px;padding:8px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:all .3s}
+    #titleCard.on{opacity:1;transform:translateX(-50%) translateY(0)}
+    .h-stat{position:relative}
+    .float-txt{position:absolute;right:-4px;top:-6px;font-weight:900;font-size:14px;pointer-events:none;animation:floatUp 1.2s ease-out forwards;z-index:5}
+    @keyframes floatUp{0%{opacity:0;transform:translateY(6px)}20%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+    .seat-slot.filled svg{animation:seatPop .45s ease-out}
+    @keyframes seatPop{0%{transform:scale(.4) translateY(-14px);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+    .guest-chip{touch-action:none;cursor:grab}
+    .drag-ghost{position:fixed;z-index:1000;pointer-events:none;transform:translate(-50%,-60%) scale(1.15);filter:drop-shadow(0 6px 6px rgba(0,0,0,.3))}
+    .seat-slot.drop-hint{outline:3px dashed var(--blue);outline-offset:-3px}
+    .p-stamp{animation:stampPop .5s ease-out both}
+    .stamp-grid .p-stamp:nth-child(1){animation-delay:.15s}.stamp-grid .p-stamp:nth-child(2){animation-delay:.35s}.stamp-grid .p-stamp:nth-child(3){animation-delay:.55s}.stamp-grid .p-stamp:nth-child(4){animation-delay:.75s}.stamp-grid .p-stamp:nth-child(5){animation-delay:.95s}
+    @keyframes stampPop{0%{transform:scale(2.2) rotate(-10deg);opacity:0}60%{transform:scale(.92) rotate(2deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+    .ticket-stub.tearing{transition:transform .35s ease-in,opacity .35s;transform:translateX(150px) rotate(28deg)!important;opacity:0}
+</style>
 </head>
 <body>
   <div class="app">
@@ -666,6 +697,7 @@
       </div>
       <nav class="nav-tabs" id="navTabs"></nav>
     </header>
+    <div id="fxOverlay"></div><div id="titleCard"></div>
     <main class="desk" id="deskRoot"></main>
   </div>
 
@@ -829,6 +861,7 @@
       state.comp = clamp(state.comp + c);
       state.deal = clamp(state.deal + d);
       renderHUD();
+          floatStat('vRep',r); floatStat('vComp',c); floatStat('vDeal',d);
     }
 
     function clearTimers() {
@@ -851,11 +884,42 @@
       });
     }
 
+
+    function showTitleCard(idx){
+      const t=TABS.find(x=>x.id===idx); if(!t||idx===0) return;
+      const el=document.getElementById('titleCard');
+      el.textContent='第 '+idx+' 站 · '+t.name.replace(/^[0-9]·/,'');
+      el.classList.add('on');
+      setTimeout(()=>el.classList.remove('on'),1100);
+    }
+    function flyToLagos(){
+      const ov=document.getElementById('fxOverlay');
+      ov.innerHTML='<div class="fx-cloud" style="top:16%;left:60%">☁️</div><div class="fx-cloud" style="top:24%;left:30%">☁️</div><div class="fx-cloud" style="top:12%;left:82%">☁️</div>'
+        +'<div class="fx-plane">✈️</div>'
+        +'<div class="fx-route"><span>PVG 上海</span><span class="dot lit" id="fxD1"></span><span class="line"></span><span class="dot" id="fxD2"></span><span>LOS 拉各斯</span><span class="line"></span><span class="dot" id="fxD3"></span><span>KAN 卡诺</span></div>'
+        +'<div class="fx-loadwrap"><div class="fx-loadtxt">正在飞往拉各斯…</div><div class="fx-loadbar"><i></i></div></div>';
+      ov.classList.add('on');
+      tone(300,0.12,'sawtooth'); tone(520,0.1,'triangle',0.15); tone(760,0.12,'sine',0.3);
+      setTimeout(()=>{const d=document.getElementById('fxD2'); if(d)d.classList.add('lit');},1500);
+      setTimeout(()=>{const d=document.getElementById('fxD3'); if(d)d.classList.add('lit');},2400);
+      setTimeout(()=>{ ov.classList.remove('on'); ov.innerHTML=''; go(1); },2900);
+    }
+    function floatStat(id,delta){
+      if(!delta) return;
+      const el=document.getElementById(id); if(!el) return;
+      const sp=document.createElement('span');
+      sp.className='float-txt';
+      sp.textContent=(delta>0?'+':'')+delta;
+      sp.style.color=delta>0?'#1a9e4b':'#e63946';
+      el.parentNode.appendChild(sp);
+      setTimeout(()=>sp.remove(),1250);
+    }
     function go(idx) {
       clearTimers();
       state.scene = idx;
       renderHUD();
       renderScene();
+      showTitleCard(idx);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -918,7 +982,7 @@
           </div>
         </div>
         ${state.torn
-          ? `<button class="px-btn green" onclick="go(1)">登机出发 · 进入拉各斯 →</button>`
+          ? `<button class="px-btn green" onclick="flyToLagos()">登机出发 · 进入拉各斯 →</button>`
           : `<div class="px-paper" style="text-align:center;font-size:12px;font-weight:800;padding:8px;">按住右侧黄色副券向右滑（或轻点副券）即可检票登机</div>`}
       `;
 
@@ -947,7 +1011,9 @@
       if (state.torn) return;
       tone(180, 0.08, 'sawtooth'); tone(120, 0.09, 'triangle', 0.07);
       state.torn = true;
-      renderScene();
+      const stub=document.getElementById('ticketStub');
+      if(stub){ stub.classList.add('tearing'); setTimeout(()=>renderScene(),360); }
+      else renderScene();
     }
 
     // ---------------- Scene 1: Lagos Seating + Symmetric Left/Right Hand ----------------
@@ -964,7 +1030,7 @@
         const seatNames = ['主位', '左侧席', '右侧席', '末席'];
         root.innerHTML = reactStrip('chief', state.s1React) + `
           <div class="px-paper">
-            <div style="font-weight:900;font-size:14px;margin-bottom:6px;">1A · 会议室排座（点小人再点座位）</div>
+            <div style="font-weight:900;font-size:14px;margin-bottom:6px;">1A · 会议室排座（把小人拖到座位上，或点小人再点座位）</div>
             <div class="room-board">
               <div class="table-grid">
                 ${[0,1,2,3].map(si => {
@@ -996,6 +1062,7 @@
             </div>
           </div>
         `;
+        bindSeatDrag();
       } else {
         root.innerHTML = reactStrip('chief', state.s1React) + `
           <div class="px-paper" style="text-align:center;">
@@ -1030,6 +1097,48 @@
       }
     }
 
+
+    function bindSeatDrag(){
+      document.querySelectorAll('.guest-chip').forEach(chip=>{
+        if(chip.classList.contains('used')) return;
+        let sx=0,sy=0,dragging=false,ghost=null;
+        chip.addEventListener('pointerdown',e=>{
+          sx=e.clientX; sy=e.clientY; dragging=false;
+          const move=ev=>{
+            if(!dragging && Math.hypot(ev.clientX-sx,ev.clientY-sy)>10){
+              dragging=true;
+              ghost=document.createElement('div'); ghost.className='drag-ghost';
+              ghost.innerHTML=chip.innerHTML; document.body.appendChild(ghost);
+            }
+            if(dragging&&ghost){
+              ghost.style.left=ev.clientX+'px'; ghost.style.top=ev.clientY+'px';
+              document.querySelectorAll('.seat-slot').forEach(sl=>sl.classList.remove('drop-hint'));
+              const t=document.elementFromPoint(ev.clientX,ev.clientY);
+              const slot=t&&t.closest?t.closest('.seat-slot'):null;
+              if(slot) slot.classList.add('drop-hint');
+            }
+          };
+          const up=ev=>{
+            document.removeEventListener('pointermove',move);
+            document.removeEventListener('pointerup',up);
+            document.querySelectorAll('.seat-slot').forEach(sl=>sl.classList.remove('drop-hint'));
+            if(ghost){ghost.remove(); ghost=null;}
+            if(dragging){
+              const t=document.elementFromPoint(ev.clientX,ev.clientY);
+              const slot=t&&t.closest?t.closest('.seat-slot'):null;
+              if(slot){
+                const slots=[...document.querySelectorAll('.seat-slot')];
+                const si=slots.indexOf(slot);
+                const gid=chip.getAttribute('onclick').match(/'([^']+)'/)[1];
+                state.selectedGuest=gid; clickSeat(si);
+              }
+            }
+          };
+          document.addEventListener('pointermove',move);
+          document.addEventListener('pointerup',up);
+        });
+      });
+    }
     function clickGuest(gid) { tone(520, 0.03); state.selectedGuest = gid; renderScene(); }
     function clickSeat(si) {
       if (!state.selectedGuest) {
@@ -1057,7 +1166,7 @@
       tone(660, 0.06);
       addStats(+10, 0, +10);
       state.s1Sub = 'hand';
-      state.s1React = { emote: '✨', line: '“请坐！来，这是我的名片——”', mood: 'ok' };
+      state.s1React = { emote: '✨', line: '“请坐！主位留给本地长辈 Chief，客人坐侧席——懂规矩。来，这是我的名片——”', mood: 'ok' };
       renderScene();
     }
 
